@@ -1,14 +1,15 @@
-import { DIAS } from "../config.js";
-import { EMPRESA } from "../dados/empresa.js";
-import { trocarTela } from "./tela.js";
+import { DIAS } from "../config";
+import { EMPRESA } from "../dados/empresa";
+import type { Partida } from "../partida";
+import { trocarTela } from "./tela";
 
-const comMinuscula = (texto) => texto.charAt(0).toLowerCase() + texto.slice(1);
+const comMinuscula = (texto: string) => texto.charAt(0).toLowerCase() + texto.slice(1);
 
 /* Aparece quando acabam as chances do dia. */
-export function mostrarIncidente(partida) {
+export function mostrarIncidente(partida: Partida) {
   const golpes = partida.decisoesDoDia
     .filter(({ mordeu }) => mordeu)
-    .map((decisao) => comMinuscula(partida.mensagemDe(decisao).golpe));
+    .map((decisao) => comMinuscula(partida.mensagemDe(decisao).golpe ?? ""));
 
   trocarTela(
     `<div class="folha">

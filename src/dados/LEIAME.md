@@ -4,9 +4,9 @@ Cada história vira 20 mensagens, trocando as partes que variam. O arquivo depen
 
 | Arquivo                 | Resposta certa | Quando usar                                                                    |
 | ----------------------- | -------------- | ------------------------------------------------------------------------------ |
-| `golpes.js`             | `denunciar`    | O remetente é falso.                                                           |
-| `pedidos-arriscados.js` | `confirmar`    | O remetente parece verdadeiro, mas o pedido exige confirmação por outro canal. |
-| `legitimas.js`          | `confiar`      | A mensagem é verdadeira. Não pode ter pistas.                                  |
+| `golpes.ts`             | `denunciar`    | O remetente é falso.                                                           |
+| `pedidos-arriscados.ts` | `confirmar`    | O remetente parece verdadeiro, mas o pedido exige confirmação por outro canal. |
+| `legitimas.ts`          | `confiar`      | A mensagem é verdadeira. Não pode ter pistas.                                  |
 
 ## Exemplo
 
@@ -55,4 +55,6 @@ Cada história vira 20 mensagens, trocando as partes que variam. O arquivo depen
 
 `{nome}` é o nome digitado pelo jogador e só funciona em `de` e `corpo`.
 
-Depois de editar, rode `npm test`. Os testes acusam espaços sem preencher, trechos sem descrição, ids repetidos e poucas variações.
+Os campos estão descritos em `src/tipos.ts`. O editor avisa enquanto você escreve se faltar um campo, se houver um valor inválido ou se uma mensagem legítima tiver pista.
+
+Depois de editar, rode `npm test`. Os testes acusam o que os tipos não veem: espaços sem preencher, trechos sem descrição, ids repetidos e poucas variações.

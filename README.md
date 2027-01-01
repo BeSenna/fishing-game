@@ -21,47 +21,47 @@ São duas chances por dia. Quem confia em dois golpes no mesmo dia recomeça aqu
 
 ## Publicar no GitHub Pages
 
-1. Envie a pasta inteira para a raiz de um repositório público.
-2. Em **Settings > Pages**, escolha **Deploy from a branch**, a branch `main` e a pasta `/ (root)`.
-3. Depois de alguns minutos, o jogo estará em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+O GitHub Actions confere o projeto, gera a versão final e publica a cada envio para a `main`. O passo a passo está em `.github/workflows/publicar.yml`.
 
-Não há etapa de build. O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
+Na primeira vez, **antes de enviar o código**, abra **Settings > Pages** e escolha **GitHub Actions** em **Source**. Se a opção ficar em **Deploy from a branch**, o site mostra só "Carregando o jogo", porque o navegador não lê TypeScript.
+
+O endereço é `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`. Acompanhe a publicação na aba **Actions**.
 
 ## Rodar no seu computador
 
-O jogo usa módulos JavaScript, que o navegador não carrega com dois cliques no `index.html`. Use um servidor local:
+Requer Node.js 22.12 ou mais recente.
 
 ```bash
-npm start   # ou: python3 -m http.server 8000
+npm install
+npm run dev       # abre um servidor local que atualiza a cada mudança
 ```
 
-Depois, abra `http://localhost:8000`.
-
-Para trabalhar no código:
-
-```bash
-npm install       # só na primeira vez, para lint e formatação
-npm test          # testes do conteúdo e das regras
-npm run lint      # procura erros comuns
-npm run format    # formata os arquivos
-```
+| Comando           | O que faz                                            |
+| ----------------- | ---------------------------------------------------- |
+| `npm run check`   | tipos, lint, formatação e testes, como no GitHub     |
+| `npm test`        | só os testes                                         |
+| `npm run format`  | formata os arquivos                                  |
+| `npm run build`   | gera a versão final em `dist/`                       |
+| `npm run preview` | mostra a versão final, para conferir antes de enviar |
 
 ## Organização
 
 ```text
 index.html            página única
-css/                  um arquivo por tela, mais o base.css
-fontes/               fontes e licenças
-js/
-  main.js             liga os eventos às regras e às telas
-  config.js           dias, chances e pontos
-  partida.js          estado e regras, sem contato com a tela
-  sorteio.js          escolha das mensagens de cada partida
-  mensagens.js        transforma histórias em mensagens
-  armazenamento.js    dados salvos no navegador
-  util.js             funções de apoio
+public/               arquivos copiados sem alteração
+src/
+  main.ts             liga os eventos às regras e às telas
+  tipos.ts            formatos de dados do jogo
+  config.ts           dias, chances e pontos
+  partida.ts          estado e regras, sem contato com a tela
+  sorteio.ts          escolha das mensagens de cada partida
+  mensagens.ts        transforma histórias em mensagens
+  armazenamento.ts    dados salvos no navegador
+  util.ts             funções de apoio
   dados/              empresa fictícia, pessoas e histórias
   telas/              o HTML de cada tela
+  estilos/            um arquivo por tela, mais o base.css
+  fontes/             fontes e licenças
 testes/               testes automáticos
 ```
 
@@ -104,11 +104,11 @@ Novos golpes surgem o tempo todo. Vale revisar as histórias pelo menos uma vez 
 
 ## Editar ou criar histórias
 
-O conteúdo fica em `js/dados/`. O formato, com exemplo, está em [js/dados/LEIAME.md](js/dados/LEIAME.md).
+O conteúdo fica em `src/dados/`. O formato, com exemplo, está em [src/dados/LEIAME.md](src/dados/LEIAME.md).
 
 ## Detalhes técnicos
 
-- HTML, CSS e JavaScript puros, sem bibliotecas. As ferramentas do `package.json` servem só para desenvolver.
+- TypeScript, HTML e CSS, sem bibliotecas no navegador. As ferramentas do `package.json` (Vite, Vitest, ESLint e Prettier) servem só para desenvolver.
 - Uma política de segurança de conteúdo (CSP) impede a página de carregar qualquer coisa de outros sites.
 - Os links das mensagens são apenas texto. O jogo não abre nenhum endereço externo.
 - Não coleta dados. O nome, o recorde, a partida atual e a lista de mensagens já vistas ficam só no `localStorage` do navegador.

@@ -1,6 +1,8 @@
-import { TOTAL_MENSAGENS } from "../config.js";
-import { escapar, plural } from "../util.js";
-import { trocarTela } from "./tela.js";
+import { TOTAL_MENSAGENS } from "../config";
+import type { Partida } from "../partida";
+import type { Decisao } from "../tipos";
+import { escapar, plural } from "../util";
+import { trocarTela } from "./tela";
 
 const DICAS = [
   ["Pare quando houver pressa.", "Urgência, medo e prêmio são as iscas mais comuns."],
@@ -9,24 +11,29 @@ const DICAS = [
   ["Clicou? Avise logo.", "Conte à TI, troque a senha e não apague a mensagem."],
 ];
 
-const contarCertas = ({ historico }) => historico.filter(({ nota }) => nota === "bom").length;
-const contarMordidas = ({ historico }) => historico.filter(({ mordeu }) => mordeu).length;
+const contarCertas = ({ historico }: Partida) => historico.filter(({ nota }) => nota === "bom").length;
+const contarMordidas = ({ historico }: Partida) => historico.filter(({ mordeu }) => mordeu).length;
 
-function tituloDaSemana(mordidas) {
+function tituloDaSemana(mordidas: number) {
   if (mordidas === 0) return "Nenhuma isca mordida";
   return mordidas < 3 ? "Semana salva, com arranhões" : "O mar estava bravo";
 }
 
-function nomeDoResultado({ mordeu, nota }) {
+function nomeDoResultado({ mordeu, nota }: Decisao) {
   if (mordeu) return "Mordeu";
   return { bom: "Acertou", meio: "Ficou seguro", ruim: "Alarme falso" }[nota];
 }
 
-export const textoDoResultado = (partida) =>
+export const textoDoResultado = (partida: Partida) =>
   `Não morda a isca: ${partida.nome} fez ${partida.pontos} de ${partida.pontuacaoMaxima} pontos, ` +
   `com ${contarCertas(partida)} de ${TOTAL_MENSAGENS} decisões certas.`;
 
-export function mostrarRelatorio(partida, { porcentagem, recordeAnterior }) {
+interface Desempenho {
+  porcentagem: number;
+  recordeAnterior: number;
+}
+
+export function mostrarRelatorio(partida: Partida, { porcentagem, recordeAnterior }: Desempenho) {
   const mordidas = contarMordidas(partida);
   const novoRecorde = recordeAnterior > 0 && porcentagem > recordeAnterior;
   const linhas = partida.historico.map((decisao) => {

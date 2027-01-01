@@ -1,12 +1,13 @@
 /* Estado e regras de uma partida. Não conhece a tela nem o armazenamento. */
 
-import { CHANCES_POR_DIA, DIAS, PONTOS } from "./config.js";
-import { idsDasPistas, idValido, montarMensagem } from "./mensagens.js";
-import { sortearDiaNovo, sortearSemana } from "./sorteio.js";
+import { CHANCES_POR_DIA, DIAS, PONTOS } from "./config";
+import { idsDasPistas, idValido, montarMensagem } from "./mensagens";
+import type { Avaliacao, Decisao, JogoSalvo, Mensagem, ProximoPasso, Resposta, Resultado, Semana } from "./tipos";
+import { sortearDiaNovo, sortearSemana } from "./sorteio";
 
 /* Avalia a escolha do jogador.
    nota: "bom" (ideal), "meio" (segura, mas não a ideal) ou "ruim". */
-export function avaliar(certa, escolha) {
+export function avaliar(certa: Resposta, escolha: Resposta): Avaliacao {
   if (escolha === certa) return { nota: "bom", base: PONTOS.certa, mordeu: false };
   if (escolha === "confiar") return { nota: "ruim", base: 0, mordeu: true };
   if (certa === "confiar") {
@@ -17,8 +18,31 @@ export function avaliar(certa, escolha) {
   return { nota: "meio", base: PONTOS.seguraMasNaoIdeal, mordeu: false };
 }
 
+interface DadosDaPartida extends Partial<JogoSalvo> {
+  nome: string;
+  vistos: string[];
+}
+
 export class Partida {
-  constructor({ nome, vistos, rodada, dia = 0, pontos = 0, historico = [] }) {
+  readonly nome: string;
+  readonly vistos: string[];
+  readonly rodada: Semana;
+  semana: Mensagem[][] = [];
+  historico: Decisao[];
+  dia: number;
+  pontos: number;
+
+  // do dia
+  posicao = 0;
+  chances = CHANCES_POR_DIA;
+  inicioDoDia: Pick<JogoSalvo, "pontos" | "historico"> = { pontos: 0, historico: [] };
+
+  // da mensagem
+  marcas = new Set<string>();
+  trechoAberto: string | null = null;
+  decidida = false;
+
+  constructor({ nome, vistos, rodada, dia = 0, pontos = 0, historico = [] }: DadosDaPartida) {
     this.nome = nome;
     this.vistos = vistos;
     this.rodada = rodada ?? sortearSemana(vistos);
@@ -29,21 +53,23 @@ export class Partida {
     this.#comecarDia();
   }
 
-  /* Diz se uma partida salva ainda pode ser continuada. */
-  static podeContinuar(salva) {
-    return salva?.dia > 0 && salva.dia < DIAS.length && Boolean(salva.rodada?.flat().every(({ id }) => idValido(id)));
+  /* Diz se uma partida salva pode ser continuada. Uma versão antiga pode ter outro formato. */
+  static podeContinuar(salva: Partial<JogoSalvo> | null | undefined): salva is JogoSalvo {
+    const dia = salva?.dia ?? 0;
+    const mensagens = salva?.rodada?.flat() ?? [];
+    return dia > 0 && dia < DIAS.length && mensagens.length > 0 && mensagens.every(({ id }) => idValido(id));
   }
 
   /* O que precisa ser salvo para continuar do começo do dia. */
-  get resumoParaSalvar() {
+  get resumoParaSalvar(): JogoSalvo {
     return { rodada: this.rodada, dia: this.dia, ...this.inicioDoDia };
   }
 
-  get mensagensDoDia() {
+  get mensagensDoDia(): Mensagem[] {
     return this.semana[this.dia];
   }
 
-  get mensagem() {
+  get mensagem(): Mensagem {
     return this.mensagensDoDia[this.posicao];
   }
 
@@ -65,19 +91,20 @@ export class Partida {
       .reduce((total, m) => total + PONTOS.certa + PONTOS.pistaMarcada * idsDasPistas(m).length, 0);
   }
 
-  mensagemDe({ dia, posicao }) {
+  mensagemDe({ dia, posicao }: Decisao): Mensagem {
     return this.semana[dia][posicao];
   }
 
-  examinar(idTrecho) {
+  examinar(idTrecho: string | null) {
     this.trechoAberto = this.trechoAberto === idTrecho ? null : idTrecho;
   }
 
   alternarMarca() {
+    if (this.trechoAberto === null) return;
     if (!this.marcas.delete(this.trechoAberto)) this.marcas.add(this.trechoAberto);
   }
 
-  decidir(escolha) {
+  decidir(escolha: Resposta): Resultado {
     const { mensagem, marcas } = this;
     const avaliacao = avaliar(mensagem.certa, escolha);
     const pistas = idsDasPistas(mensagem);
@@ -99,7 +126,7 @@ export class Partida {
   }
 
   /* Passa adiante e diz o que vem: "incidente", "mensagem", "dia" ou "fim". */
-  avancar() {
+  avancar(): ProximoPasso {
     if (this.chances <= 0) return "incidente";
     if (!this.ultimaDoDia) {
       this.posicao++;
@@ -122,7 +149,7 @@ export class Partida {
   }
 
   #montarSemana() {
-    this.semana = this.rodada.map((dia) => dia.map(({ id, hora }) => ({ ...montarMensagem(id), hora })));
+    this.semana = this.rodada.map((dia) => dia.map(montarMensagem));
   }
 
   #comecarDia() {

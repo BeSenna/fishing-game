@@ -1,8 +1,9 @@
-import { DIAS, TOTAL_MENSAGENS } from "../config.js";
-import { EMPRESA } from "../dados/empresa.js";
-import { Partida } from "../partida.js";
-import { escapar } from "../util.js";
-import { buscar, trocarTela } from "./tela.js";
+import { DIAS, TOTAL_MENSAGENS } from "../config";
+import { EMPRESA } from "../dados/empresa";
+import { Partida } from "../partida";
+import type { DadosSalvos } from "../tipos";
+import { escapar } from "../util";
+import { buscar, trocarTela } from "./tela";
 
 const ANZOL = `
   <svg class="anzol-capa" viewBox="0 0 368 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -20,7 +21,7 @@ const ANZOL = `
     </g>
   </svg>`;
 
-function botoes(jogoSalvo) {
+function botoes(jogoSalvo: DadosSalvos["jogo"]) {
   if (!Partida.podeContinuar(jogoSalvo)) {
     return `<button class="principal" type="submit" value="novo">Começar a segunda-feira</button>`;
   }
@@ -29,13 +30,12 @@ function botoes(jogoSalvo) {
     <button class="simples" type="submit" value="novo">Começar de novo</button>`;
 }
 
-export function mostrarCapa({ nome = "", jogo, recordePct }) {
+export function mostrarCapa({ nome = "", jogo, recordePct }: DadosSalvos) {
   const rodape = recordePct
     ? `Seu recorde é de ${recordePct}% dos pontos.`
     : "Leva cerca de 10 minutos. Nada do que você faz aqui sai do seu navegador.";
 
-  trocarTela(
-    `<div class="capa">
+  trocarTela(`<div class="capa">
       <div class="capa-ar"><h1>Não morda<br>a isca</h1></div>
       <div class="capa-agua"><div>
         <p>Você trabalha no financeiro da ${EMPRESA}. Em uma semana chegam ${TOTAL_MENSAGENS} mensagens: algumas são
@@ -50,9 +50,7 @@ export function mostrarCapa({ nome = "", jogo, recordePct }) {
         <p class="recorde">${rodape}</p>
       </div></div>
       ${ANZOL}
-    </div>`,
-    {},
-  );
+    </div>`);
 }
 
 export function mostrarErroDoNome() {

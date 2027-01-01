@@ -1,10 +1,12 @@
-import { COMBINADOS } from "../dados/empresa.js";
-import { escapar } from "../util.js";
-import { barra, fila, textoDaMensagem } from "./componentes.js";
-import { buscar, buscarTodos, trocarTela } from "./tela.js";
+import { COMBINADOS } from "../dados/empresa";
+import type { Partida } from "../partida";
+import type { Mensagem } from "../tipos";
+import { escapar } from "../util";
+import { barra, fila, textoDaMensagem } from "./componentes";
+import { buscar, buscarTodos, trocarTela } from "./tela";
 
-function cartao(mensagem, nome) {
-  const texto = (t) => textoDaMensagem(t, mensagem, nome);
+function cartao(mensagem: Mensagem, nome: string) {
+  const texto = (t: string) => textoDaMensagem(t, mensagem, nome);
   return `
     <article class="msg ${mensagem.estilo ?? ""}" tabindex="-1">
       <div class="msg-cabeca">
@@ -16,7 +18,7 @@ function cartao(mensagem, nome) {
     </article>`;
 }
 
-function painelDeDecisao(mensagem, mostrarCombinados) {
+function painelDeDecisao(mensagem: Mensagem, mostrarCombinados: boolean) {
   return `
     <aside class="painel">
       <div class="lupa" aria-live="polite"></div>
@@ -33,7 +35,7 @@ function painelDeDecisao(mensagem, mostrarCombinados) {
     </aside>`;
 }
 
-export function mostrarMensagem(partida) {
+export function mostrarMensagem(partida: Partida) {
   const { mensagem, nome } = partida;
   const primeira = partida.dia === 0 && partida.posicao === 0;
   const situacao = mensagem.situacao ? `<p class="situacao"><b>O que você já sabe:</b> ${mensagem.situacao}</p>` : "";
@@ -51,9 +53,9 @@ export function mostrarMensagem(partida) {
 }
 
 /* Mostra o que há por trás do trecho aberto e pinta os trechos marcados. */
-export function atualizarLupa({ mensagem, trechoAberto, marcas }) {
-  const trecho = mensagem.trechos[trechoAberto];
-  const marcado = marcas.has(trechoAberto);
+export function atualizarLupa({ mensagem, trechoAberto, marcas }: Partida) {
+  const trecho = trechoAberto === null ? undefined : mensagem.trechos[trechoAberto];
+  const marcado = trechoAberto !== null && marcas.has(trechoAberto);
   const lupa = buscar(".lupa");
 
   lupa.classList.toggle("ativa", Boolean(trecho));
@@ -67,7 +69,8 @@ export function atualizarLupa({ mensagem, trechoAberto, marcas }) {
       <p>Toque nos trechos sublinhados para ver o que há por trás. Marcar pistas verdadeiras vale pontos.</p>`;
 
   for (const elemento of buscarTodos(".trecho")) {
-    elemento.classList.toggle("aberto", elemento.dataset.id === trechoAberto);
-    elemento.classList.toggle("marcado", marcas.has(elemento.dataset.id));
+    const { id = "" } = elemento.dataset;
+    elemento.classList.toggle("aberto", id === trechoAberto);
+    elemento.classList.toggle("marcado", marcas.has(id));
   }
 }

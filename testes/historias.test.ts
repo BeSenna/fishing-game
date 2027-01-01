@@ -1,16 +1,15 @@
 /* Confere o conteúdo: erros de digitação nas histórias aparecem aqui. */
 
-import assert from "node:assert/strict";
-import { test } from "node:test";
-import { VARIACOES_POR_HISTORIA } from "../js/config.js";
-import { HISTORIAS } from "../js/dados/historias.js";
-import { contarCombinacoes, idsDaHistoria, idsDasPistas, montarMensagem } from "../js/mensagens.js";
+import { assert, test } from "vitest";
+import { VARIACOES_POR_HISTORIA } from "../src/config";
+import { HISTORIAS } from "../src/dados/historias";
+import { contarCombinacoes, idsDaHistoria, idsDasPistas, montarMensagem } from "../src/mensagens";
 
-const mensagens = HISTORIAS.flatMap(idsDaHistoria).map(montarMensagem);
+const mensagens = HISTORIAS.flatMap(idsDaHistoria).map((id) => montarMensagem({ id, hora: "9h00" }));
 
 test("cada história tem um id próprio, em minúsculas e com hífens", () => {
   const ids = HISTORIAS.map(({ id }) => id);
-  assert.equal(new Set(ids).size, ids.length);
+  assert.strictEqual(new Set(ids).size, ids.length);
   for (const id of ids) assert.match(id, /^[a-z0-9-]+$/);
 });
 
@@ -22,13 +21,13 @@ test("não há duas mensagens iguais", () => {
   const textos = mensagens.map(({ quem, assunto, situacao, de, corpo }) =>
     JSON.stringify([quem, assunto, situacao, de, corpo]),
   );
-  assert.equal(new Set(textos).size, mensagens.length);
+  assert.strictEqual(new Set(textos).size, mensagens.length);
 });
 
 test("nenhum espaço de variação fica sem preencher", () => {
   for (const mensagem of mensagens) {
     const texto = JSON.stringify(mensagem).replaceAll("{nome}", "");
-    assert.doesNotMatch(texto, /\{\w+(\.\w+)?\}|undefined/, mensagem.id);
+    assert.notMatch(texto, /\{\w+(\.\w+)?\}|undefined/, mensagem.id);
   }
 });
 
@@ -44,7 +43,7 @@ test("golpes têm pistas e explicações; mensagens legítimas não têm pistas"
     assert.ok(["denunciar", "confirmar", "confiar"].includes(mensagem.certa), mensagem.id);
     assert.ok(mensagem.licao && mensagem.confiar, mensagem.id);
     const legitima = mensagem.certa === "confiar";
-    assert.equal(idsDasPistas(mensagem).length === 0, legitima, mensagem.id);
+    assert.strictEqual(idsDasPistas(mensagem).length === 0, legitima, mensagem.id);
     if (!legitima) assert.ok(mensagem.golpe && mensagem.caiu, mensagem.id);
   }
 });

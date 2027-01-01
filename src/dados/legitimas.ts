@@ -1,9 +1,10 @@
 /* Mensagens legítimas: a resposta certa é confiar.
    Veja o formato das histórias em js/dados/LEIAME.md. */
 
-import { CHEFES, COLEGAS, CONTATOS } from "./pessoas.js";
+import { CHEFES, COLEGAS, CONTATOS } from "./pessoas";
+import type { MensagemLegitima } from "../tipos";
 
-export const LEGITIMAS = [
+export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "aviso-do-rh",
     nivel: 1,

@@ -1,20 +1,24 @@
 /* O que aparece depois de cada decisão, na mesma tela da mensagem. */
 
-import { DIAS } from "../config.js";
-import { escapar, plural } from "../util.js";
-import { barra, fila } from "./componentes.js";
-import { desenharLinhas } from "./linhas.js";
-import { atualizarLupa } from "./mensagem.js";
-import { buscar, buscarTodos, focar } from "./tela.js";
+import { DIAS } from "../config";
+import type { Partida } from "../partida";
+import type { Mensagem, Resposta, Resultado } from "../tipos";
+import { escapar, plural } from "../util";
+import { barra, fila } from "./componentes";
+import { desenharLinhas } from "./linhas";
+import { atualizarLupa } from "./mensagem";
+import { buscar, buscarTodos, focar } from "./tela";
 
-const ACERTOS = {
+type TituloETexto = [titulo: string, texto: string];
+
+const ACERTOS: Record<Resposta, TituloETexto> = {
   denunciar: ["Golpe denunciado", "A TI bloqueou o golpe e avisou os colegas."],
   confirmar: ["Boa ligação", "A pessoa não sabia de nada. Seu telefonema parou o golpe."],
   confiar: ["Era de verdade", "Você confiou na hora certa, e o trabalho seguiu."],
 };
 
-function tituloETexto(mensagem, { nota, mordeu, escolha }) {
-  if (mordeu) return ["Você mordeu a isca", mensagem.caiu];
+function tituloETexto(mensagem: Mensagem, { nota, mordeu, escolha }: Resultado): TituloETexto {
+  if (mordeu) return ["Você mordeu a isca", mensagem.caiu ?? ""];
   if (nota === "bom") return ACERTOS[escolha];
   if (mensagem.certa === "confiar") {
     return escolha === "confirmar"
@@ -32,7 +36,7 @@ function tituloETexto(mensagem, { nota, mordeu, escolha }) {
       ];
 }
 
-function textoDoGanho({ mordeu, ganho }, chances) {
+function textoDoGanho({ mordeu, ganho }: Resultado, chances: number) {
   if (!mordeu) return `Você ganhou ${ganho} pontos.`;
   const restantes = chances
     ? `${plural(chances, "chance restante", "chances restantes")} hoje.`
@@ -40,46 +44,46 @@ function textoDoGanho({ mordeu, ganho }, chances) {
   return `Nenhum ponto. ${restantes}`;
 }
 
-function textoDoBotao({ chances, ultimaDaSemana, ultimaDoDia, dia }) {
+function textoDoBotao({ chances, ultimaDaSemana, ultimaDoDia, dia }: Partida) {
   if (chances <= 0) return "Ver o estrago";
   if (ultimaDaSemana) return "Ver o resultado da semana";
   if (ultimaDoDia) return `Ir para ${DIAS[dia + 1].toLowerCase()}`;
   return "Próxima mensagem";
 }
 
-function listaDePistas({ trechos }, { pistas, achadas }) {
+function listaDePistas({ trechos }: Mensagem, { pistas, achadas }: Resultado) {
   if (pistas.length === 0) return "";
   const itens = pistas.map((id) => {
     const achou = achadas.includes(id);
-    return `<li><span class="${achou ? "achou" : "escapou"}">${achou ? "Encontrou" : "Escapou"}:</span> ${trechos[id].pista}</li>`;
+    return `<li><span class="${achou ? "achou" : "escapou"}">${achou ? "Encontrou" : "Escapou"}:</span> ${trechos[id]?.pista}</li>`;
   });
   return `
     <h3>${plural(achadas.length, "pista encontrada", "pistas encontradas")} de ${pistas.length}</h3>
     <ul>${itens.join("")}</ul>`;
 }
 
-function listaDeErradas({ trechos }, { erradas }) {
+function listaDeErradas({ trechos }: Mensagem, { erradas }: Resultado) {
   if (erradas.length === 0) return "";
   return `
     <h3>Trechos normais que você marcou</h3>
-    <ul>${erradas.map((id) => `<li>${escapar(trechos[id].revela)}.</li>`).join("")}</ul>`;
+    <ul>${erradas.map((id) => `<li>${escapar(trechos[id]?.revela ?? "")}.</li>`).join("")}</ul>`;
 }
 
-function revelarPistas({ pistas, mordeu }) {
+function revelarPistas({ pistas, mordeu }: Resultado) {
   const artigo = buscar(".msg");
   artigo.classList.add("revelada");
   artigo.classList.toggle("fisgada", mordeu);
   for (const trecho of buscarTodos(".trecho")) {
     trecho.removeAttribute("role");
     trecho.removeAttribute("tabindex");
-    trecho.classList.toggle("pista", pistas.includes(trecho.dataset.id));
+    trecho.classList.toggle("pista", pistas.includes(trecho.dataset.id ?? ""));
   }
   // se o cartão foi fisgado, espera ele parar de balançar
   if (mordeu) artigo.addEventListener("animationend", desenharLinhas, { once: true });
   else desenharLinhas();
 }
 
-export function mostrarResultado(partida, resultado) {
+export function mostrarResultado(partida: Partida, resultado: Resultado) {
   const { mensagem } = partida;
   const [titulo, texto] = tituloETexto(mensagem, resultado);
 

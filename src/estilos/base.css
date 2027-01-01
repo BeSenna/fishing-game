@@ -96,10 +96,6 @@ button {
   text-decoration-thickness: 2px;
 }
 
-.aviso {
-  padding: 2rem;
-  max-width: 40rem;
-}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

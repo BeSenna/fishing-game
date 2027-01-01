@@ -1,9 +1,10 @@
 /* Golpes: a resposta certa é denunciar.
    Veja o formato das histórias em js/dados/LEIAME.md. */
 
-import { CHEFES, COLEGAS, DISFARCES, PARECIDOS } from "./pessoas.js";
+import { CHEFES, COLEGAS, DISFARCES, PARECIDOS } from "./pessoas";
+import type { Golpe } from "../tipos";
 
-export const GOLPES = [
+export const GOLPES: Golpe[] = [
   {
     id: "suporte-ti-falso",
     nivel: 1,

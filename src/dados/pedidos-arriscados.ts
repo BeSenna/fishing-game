@@ -1,9 +1,10 @@
 /* Remetente verdadeiro, pedido arriscado: a resposta certa é confirmar.
    Veja o formato das histórias em js/dados/LEIAME.md. */
 
-import { CHEFES, COLEGAS, CONTATOS } from "./pessoas.js";
+import { CHEFES, COLEGAS, CONTATOS } from "./pessoas";
+import type { PedidoArriscado } from "../tipos";
 
-export const PEDIDOS_ARRISCADOS = [
+export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
   {
     id: "fornecedor-conta-nova",
     nivel: 3,

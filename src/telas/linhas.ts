@@ -1,11 +1,11 @@
 /* A linha de pesca que desce por trás do texto e engancha cada pista. */
 
-import { buscar } from "./tela.js";
+import { tela } from "./tela";
 
 const ATRASO_ENTRE_LINHAS = 0.12; // segundos
 
-function linhaAte(pista, cartao, ordem) {
-  const ultimaLinhaDoTexto = [...pista.getClientRects()].at(-1);
+function linhaAte(pista: Element, cartao: DOMRect, ordem: number) {
+  const ultimaLinhaDoTexto = [...pista.getClientRects()].at(-1) ?? pista.getBoundingClientRect();
   const x = Math.min(ultimaLinhaDoTexto.right - cartao.left + 9, cartao.width - 8);
   const y = ultimaLinhaDoTexto.bottom - cartao.top - 9;
   const comprimento = Math.ceil(y + 90);
@@ -14,7 +14,7 @@ function linhaAte(pista, cartao, ordem) {
 }
 
 export function desenharLinhas() {
-  const artigo = buscar(".msg.revelada");
+  const artigo = tela.querySelector(".msg.revelada");
   if (!artigo) return;
   artigo.querySelector(".linhas")?.remove();
   const cartao = artigo.getBoundingClientRect();
