@@ -1,0 +1,111 @@
+/* Fontes, cores e elementos usados em todas as telas */
+@font-face {
+  font-family: "Gabarito";
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../fontes/gabarito.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fontes/atkinson-hyperlegible-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fontes/atkinson-hyperlegible-700.woff2") format("woff2");
+}
+
+:root {
+  --agua: #bfe0e4;
+  --raso: #e3f2f3;
+  --fundo: #0b3c49;
+  --meio: #1b6272;
+  --papel: #fff;
+  --boia: #d42a23;
+  --colete: #ffc629;
+  --alga: #12694f;
+  --linha: #9cc6cc;
+  --titulo: "Gabarito", system-ui, sans-serif;
+  --texto: "Atkinson Hyperlegible", system-ui, sans-serif;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--agua);
+  color: var(--fundo);
+  font: 400 1.0625rem/1.55 var(--texto);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--titulo);
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--boia);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+[hidden] {
+  display: none !important;
+}
+
+.principal {
+  font: 700 1.125rem/1.2 var(--titulo);
+  background: var(--colete);
+  color: var(--fundo);
+  border: 0;
+  border-radius: 8px;
+  padding: 0.95rem 1.4rem;
+}
+.principal:hover {
+  background: #ffd65c;
+}
+.simples {
+  background: none;
+  border: 0;
+  padding: 0.6rem 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.simples:hover {
+  text-decoration-thickness: 2px;
+}
+
+.aviso {
+  padding: 2rem;
+  max-width: 40rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,70 @@
+/* Telas de texto */
+.folha {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) 1.25rem 4rem;
+}
+.folha h1 {
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  margin-bottom: 1.1rem;
+}
+.folha > p {
+  font-size: 1.15rem;
+  max-width: 36rem;
+}
+.folha > p + p {
+  margin-top: 0.8rem;
+}
+.folha .acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  margin: 1.75rem 0 0;
+}
+.folha h2 {
+  font-size: 1.5rem;
+  margin: 2.75rem 0 0.75rem;
+}
+.folha ul.dicas {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+.folha ul.dicas li + li {
+  margin-top: 0.6rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-top: 1px solid var(--linha);
+  vertical-align: top;
+}
+thead th {
+  border: 0;
+}
+td:last-child,
+th:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+.incidente {
+  background: var(--fundo);
+  color: #fff;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.folha .nota-dia {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+.incidente :focus-visible {
+  outline-color: var(--colete);
+}

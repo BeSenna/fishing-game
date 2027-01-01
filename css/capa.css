@@ -1,0 +1,114 @@
+/* Capa */
+.capa {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: linear-gradient(var(--raso) 0 var(--nivel), var(--fundo) var(--nivel));
+  --nivel: min(21rem, 44vh);
+}
+.capa-ar {
+  height: var(--nivel);
+  display: flex;
+  align-items: flex-end;
+  padding: 0 clamp(1.25rem, 6vw, 6rem) 0;
+}
+.capa h1 {
+  font-weight: 900;
+  font-size: clamp(3rem, 10.2vw, 9rem);
+  letter-spacing: -0.035em;
+  line-height: 0.84;
+  margin-bottom: -0.09em;
+  position: relative;
+  z-index: 1;
+}
+.capa-agua {
+  color: #fff;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 6vw, 6rem) 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  gap: 3rem;
+}
+.capa-agua p {
+  font-size: 1.2rem;
+}
+.capa-agua .acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+}
+.capa :focus-visible {
+  outline-color: var(--colete);
+}
+.entrada {
+  margin-top: 1.5rem;
+}
+.entrada label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.entrada input {
+  font: inherit;
+  font-size: 1.2rem;
+  width: 100%;
+  max-width: 22rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--fundo);
+}
+.entrada .erro {
+  color: var(--colete);
+  font-size: 1rem;
+}
+.entrada .erro:not(:empty) {
+  margin-top: 0.4rem;
+}
+.entrada .acoes {
+  margin-top: 1.1rem;
+}
+.recorde {
+  margin-top: 1rem;
+  color: var(--agua);
+  font-size: 1rem !important;
+}
+.anzol-capa {
+  position: absolute;
+  top: 0;
+  right: clamp(2rem, 9vw, 10rem);
+  width: min(23rem, 30vw);
+  height: calc(var(--nivel) + 21rem);
+  pointer-events: none;
+}
+.anzol-capa .balanco {
+  transform-origin: 184px 0;
+  animation: balanco 6s ease-in-out infinite alternate;
+}
+@keyframes balanco {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+@media (max-width: 52rem) {
+  .capa-agua {
+    grid-template-columns: 1fr;
+  }
+  .capa {
+    --nivel: min(19rem, 42vh);
+  }
+  .capa h1 {
+    font-size: clamp(3rem, 17vw, 6.5rem);
+  }
+  .anzol-capa {
+    display: none;
+  }
+}

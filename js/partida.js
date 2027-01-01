@@ -1,0 +1,140 @@
+/* Estado e regras de uma partida. Não conhece a tela nem o armazenamento. */
+
+import { CHANCES_POR_DIA, DIAS, PONTOS } from "./config.js";
+import { idsDasPistas, idValido, montarMensagem } from "./mensagens.js";
+import { sortearDiaNovo, sortearSemana } from "./sorteio.js";
+
+/* Avalia a escolha do jogador.
+   nota: "bom" (ideal), "meio" (segura, mas não a ideal) ou "ruim". */
+export function avaliar(certa, escolha) {
+  if (escolha === certa) return { nota: "bom", base: PONTOS.certa, mordeu: false };
+  if (escolha === "confiar") return { nota: "ruim", base: 0, mordeu: true };
+  if (certa === "confiar") {
+    return escolha === "confirmar"
+      ? { nota: "meio", base: PONTOS.confirmouLegitima, mordeu: false }
+      : { nota: "ruim", base: PONTOS.denunciouLegitima, mordeu: false };
+  }
+  return { nota: "meio", base: PONTOS.seguraMasNaoIdeal, mordeu: false };
+}
+
+export class Partida {
+  constructor({ nome, vistos, rodada, dia = 0, pontos = 0, historico = [] }) {
+    this.nome = nome;
+    this.vistos = vistos;
+    this.rodada = rodada ?? sortearSemana(vistos);
+    this.dia = dia;
+    this.pontos = pontos;
+    this.historico = historico;
+    this.#montarSemana();
+    this.#comecarDia();
+  }
+
+  /* Diz se uma partida salva ainda pode ser continuada. */
+  static podeContinuar(salva) {
+    return salva?.dia > 0 && salva.dia < DIAS.length && Boolean(salva.rodada?.flat().every(({ id }) => idValido(id)));
+  }
+
+  /* O que precisa ser salvo para continuar do começo do dia. */
+  get resumoParaSalvar() {
+    return { rodada: this.rodada, dia: this.dia, ...this.inicioDoDia };
+  }
+
+  get mensagensDoDia() {
+    return this.semana[this.dia];
+  }
+
+  get mensagem() {
+    return this.mensagensDoDia[this.posicao];
+  }
+
+  get ultimaDoDia() {
+    return this.posicao === this.mensagensDoDia.length - 1;
+  }
+
+  get ultimaDaSemana() {
+    return this.ultimaDoDia && this.dia === DIAS.length - 1;
+  }
+
+  get decisoesDoDia() {
+    return this.historico.slice(this.inicioDoDia.historico.length);
+  }
+
+  get pontuacaoMaxima() {
+    return this.semana
+      .flat()
+      .reduce((total, m) => total + PONTOS.certa + PONTOS.pistaMarcada * idsDasPistas(m).length, 0);
+  }
+
+  mensagemDe({ dia, posicao }) {
+    return this.semana[dia][posicao];
+  }
+
+  examinar(idTrecho) {
+    this.trechoAberto = this.trechoAberto === idTrecho ? null : idTrecho;
+  }
+
+  alternarMarca() {
+    if (!this.marcas.delete(this.trechoAberto)) this.marcas.add(this.trechoAberto);
+  }
+
+  decidir(escolha) {
+    const { mensagem, marcas } = this;
+    const avaliacao = avaliar(mensagem.certa, escolha);
+    const pistas = idsDasPistas(mensagem);
+    const achadas = pistas.filter((id) => marcas.has(id));
+    const erradas = [...marcas].filter((id) => !pistas.includes(id));
+    const ganho = avaliacao.mordeu
+      ? 0
+      : Math.max(
+          0,
+          avaliacao.base + achadas.length * PONTOS.pistaMarcada + erradas.length * PONTOS.trechoNormalMarcado,
+        );
+
+    this.decidida = true;
+    this.trechoAberto = null;
+    this.pontos += ganho;
+    if (avaliacao.mordeu) this.chances--;
+    this.historico.push({ nota: avaliacao.nota, mordeu: avaliacao.mordeu, dia: this.dia, posicao: this.posicao });
+    return { ...avaliacao, escolha, ganho, pistas, achadas, erradas };
+  }
+
+  /* Passa adiante e diz o que vem: "incidente", "mensagem", "dia" ou "fim". */
+  avancar() {
+    if (this.chances <= 0) return "incidente";
+    if (!this.ultimaDoDia) {
+      this.posicao++;
+      this.#comecarMensagem();
+      return "mensagem";
+    }
+    if (this.ultimaDaSemana) return "fim";
+    this.dia++;
+    this.#comecarDia();
+    return "dia";
+  }
+
+  /* Recomeça o dia perdido com mensagens novas. */
+  repetirDia() {
+    this.pontos = this.inicioDoDia.pontos;
+    this.historico = this.inicioDoDia.historico;
+    this.rodada[this.dia] = sortearDiaNovo(this.rodada, this.dia, this.vistos);
+    this.#montarSemana();
+    this.#comecarDia();
+  }
+
+  #montarSemana() {
+    this.semana = this.rodada.map((dia) => dia.map(({ id, hora }) => ({ ...montarMensagem(id), hora })));
+  }
+
+  #comecarDia() {
+    this.posicao = 0;
+    this.chances = CHANCES_POR_DIA;
+    this.inicioDoDia = { pontos: this.pontos, historico: [...this.historico] };
+    this.#comecarMensagem();
+  }
+
+  #comecarMensagem() {
+    this.marcas = new Set();
+    this.trechoAberto = null;
+    this.decidida = false;
+  }
+}
