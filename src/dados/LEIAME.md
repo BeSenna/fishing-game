@@ -58,3 +58,5 @@ Cada história vira 20 mensagens, trocando as partes que variam. O arquivo depen
 Os campos estão descritos em `src/tipos.ts`. O editor avisa enquanto você escreve se faltar um campo, se houver um valor inválido ou se uma mensagem legítima tiver pista.
 
 Depois de editar, rode `npm test`. Os testes acusam o que os tipos não veem: espaços sem preencher, trechos sem descrição, ids repetidos e poucas variações.
+
+Se a história usar um endereço novo, rode também `npm run dominios`. Ele consulta os registros públicos e avisa se o endereço já tem dono, para o jogo não apresentar o site de alguém como golpe.

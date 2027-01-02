@@ -48,6 +48,7 @@ npm run dev       # abre um servidor local que atualiza a cada mudança
 | `npm test`           | só os testes das regras e do conteúdo                           |
 | `npm run test:telas` | joga a versão final em um navegador, no computador e no celular |
 | `npm run format`     | formata os arquivos                                             |
+| `npm run dominios`   | confere se algum endereço inventado do jogo tem dono            |
 | `npm run build`      | gera a versão final em `dist/`                                  |
 | `npm run preview`    | mostra a versão final, para conferir antes de enviar            |
 

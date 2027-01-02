@@ -9,5 +9,5 @@ export default defineConfig([
   tseslint.configs.strict,
   { rules: { "@typescript-eslint/no-unused-vars": ["error", { ignoreRestSiblings: true }] } },
   { files: ["src/**/*.ts"], languageOptions: { globals: globals.browser } },
-  { files: ["testes/**/*.ts", "*.config.*"], languageOptions: { globals: globals.node } },
+  { files: ["testes/**/*.ts", "scripts/**/*.js", "*.config.*"], languageOptions: { globals: globals.node } },
 ]);

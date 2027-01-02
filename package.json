@@ -17,7 +17,8 @@
     "typecheck": "tsc",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "check": "tsc && eslint . && prettier --check . && vitest run"
+    "check": "tsc && eslint . && prettier --check . && vitest run",
+    "dominios": "node scripts/conferir-dominios.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

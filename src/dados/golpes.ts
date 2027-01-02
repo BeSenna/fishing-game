@@ -129,7 +129,7 @@ export const GOLPES: Golpe[] = [
         "vaivem-entrega.top/pagar",
         "vaivemcargas.rastreio-br.click",
         "entrega-vaivem.info/taxa",
-        "vaivem.liberar-pacote.shop",
+        "vaivem.libera-pacote-br.shop",
       ],
     },
   },
@@ -575,7 +575,12 @@ export const GOLPES: Golpe[] = [
     caiu: "A página copiou sua senha e seu código. A conta da empresa foi esvaziada em duas transferências.",
     licao: "Assunto de banco se resolve no aplicativo ou digitando o endereço do banco. Nunca pelo link da mensagem.",
     variacoes: {
-      d: ["bancomalone-seguro.com", "malone-token.net", "bancomalone.com.br.atualiza.info", "bancomallone.com.br"],
+      d: [
+        "bancomalone-seguro.com",
+        "malone-token.net",
+        "bancomalone.com.br.atualiza-conta-br.info",
+        "bancomallone.com.br",
+      ],
       p: [
         "A conta será bloqueada em 24 horas.",
         "Pagamentos serão suspensos ainda hoje.",
@@ -870,7 +875,7 @@ export const GOLPES: Golpe[] = [
     caiu: "Não havia processo nenhum. O arquivo baixado abriu seu computador para o golpista.",
     licao: "Recebeu uma notificação assustadora? Consulte o site oficial do órgão, digitando o endereço você mesmo.",
     variacoes: {
-      d: ["intimacao-digital.com", "justica-online.net", "multas-consulta.info"],
+      d: ["intimacao-digital.com", "justica-notifica-br.net", "multas-consulta.info"],
       r: [
         {
           q: "Central de Intimações",
@@ -1060,7 +1065,7 @@ export const GOLPES: Golpe[] = [
         { q: "Atendimento ao Consumidor", as: "Indenização liberada", tx: "Sua indenização foi aprovada no valor de" },
       ],
       x: ["1.284,70", "673,15", "2.410,00", "918,33"],
-      d: ["valores-receber.click", "restitui-facil.info", "consulta-saldo.top"],
+      d: ["valores-receber.click", "restitui-facil-br.info", "consulta-saldo.top"],
       p: ["informe o cartão e a senha", "pague a taxa de liberação de R$ 59,90", "confirme a senha do seu banco"],
     },
   },
@@ -1116,10 +1121,10 @@ export const GOLPES: Golpe[] = [
     id: "assinatura-falsa",
     nivel: 3,
     canal: "E-mail",
-    quem: "Folhário",
+    quem: "Firmalume",
     assunto: "{t.as}",
     situacao: "Você não está esperando nenhum documento para assinar.",
-    de: "Folhário [[de|<assinaturas@{d.d}>]]",
+    de: "Firmalume [[de|<assinaturas@{d.d}>]]",
     corpo: ["Olá, {nome}.", "[[doc|{t.tx}]]", "[[link|Ler e assinar]]", "[[val|{p}]]"],
     trechos: {
       de: { tipo: "texto", revela: "O domínio é {d.d}", pista: "{d.ex}" },
@@ -1131,7 +1136,7 @@ export const GOLPES: Golpe[] = [
       link: {
         tipo: "link",
         revela: "O link leva para https://{d.d}/assinar",
-        pista: "O endereço oficial é folhario.com.br. Este é uma cópia.",
+        pista: "O endereço oficial é firmalume.com.br. Este é uma cópia.",
       },
       val: { tipo: "texto", revela: "Prazo informado na mensagem" },
     },
@@ -1142,10 +1147,13 @@ export const GOLPES: Golpe[] = [
     licao: "Serviços conhecidos também são imitados. Confira o domínio e se você esperava aquele documento.",
     variacoes: {
       d: [
-        { d: "folharlo.com.br", ex: "Está escrito “folharlo”, com L no lugar do I." },
-        { d: "folhario-assina.com", ex: "O domínio é folhario-assina.com, e não folhario.com.br." },
-        { d: "follhario.com.br", ex: "Há um L a mais: “follhario”." },
-        { d: "folhario.com.br.assinar.net", ex: "O final é assinar.net. O “folhario.com.br” do começo é só enfeite." },
+        { d: "firrnalume.com.br", ex: "Está escrito “firrnalume”, com R e N no lugar do M." },
+        { d: "firmalume-assina.com", ex: "O domínio é firmalume-assina.com, e não firmalume.com.br." },
+        { d: "firmallume.com.br", ex: "Há um L a mais: “firmallume”." },
+        {
+          d: "firmalume.com.br.assina-doc-br.net",
+          ex: "O final é assina-doc-br.net. O “firmalume.com.br” do começo é só enfeite.",
+        },
       ],
       p: ["O documento fica disponível por 2 dias.", "Assine até amanhã.", "Prazo: 24 horas."],
       t: [
@@ -1249,7 +1257,7 @@ export const GOLPES: Golpe[] = [
         "Achei uma foto antiga sua, morri de rir.",
         "Vota em mim neste concurso, por favor?",
       ],
-      d: ["video-seu.click/a8f2", "vejafoto.top/x91", "encurta.info/7Qp"],
+      d: ["video-seu.click/a8f2", "veja-foto-sua.top/x91", "encurta.info/7Qp"],
       p: [
         "Se pedir, é só entrar com a sua senha.",
         "Talvez precise fazer login de novo.",
@@ -1284,7 +1292,7 @@ export const GOLPES: Golpe[] = [
     licao:
       "O golpe pode citar sua viagem de verdade, porque reservas também vazam. Confira no site oficial antes de agir.",
     variacoes: {
-      d: ["viajumba-reservas.com", "viajumba.cancelamento.info", "viajunba.com.br", "minhaviagem-viajumba.net"],
+      d: ["viajumba-reservas.com", "viajumba.cancela-reserva-br.info", "viajunba.com.br", "minhaviagem-viajumba.net"],
       p: ["Você tem 2 horas para regularizar.", "A reserva cai hoje às 20h.", "Restam poucos lugares no mesmo voo."],
       t: [
         {

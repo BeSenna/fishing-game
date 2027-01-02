@@ -48,9 +48,9 @@ export const CONTATOS = [
     pri: "Renan",
     a: "o",
     A: "O",
-    emp: "Folhário",
+    emp: "Firmalume",
     art: "o",
-    dom: "folhario.com.br",
+    dom: "firmalume.com.br",
     mail: "renan.pires",
   },
 ];
@@ -62,7 +62,7 @@ export const PARECIDOS = [
   },
   { d: "miguelescole.com.br", ex: "Está escrito “escole”, com L, e não “escote”. Uma letra muda o dono do endereço." },
   { d: "niguelescote.com.br", ex: "É “niguel”, com N no lugar do M." },
-  { d: "miguelescote.co", ex: "O endereço termina em “.co”, e não em “.com.br”. É outro domínio." },
+  { d: "miguelescote.net", ex: "O endereço termina em “.net”, e não em “.com.br”. É outro domínio." },
   { d: "miguelescotte.com.br", ex: "Há um T a mais em “escote”." },
 ];
 export const DISFARCES = [
