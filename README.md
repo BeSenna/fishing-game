@@ -1,5 +1,11 @@
 # Não morda a isca
 
+[![Publicar](https://github.com/BeSenna/phishing-game/actions/workflows/publicar.yml/badge.svg)](https://github.com/BeSenna/phishing-game/actions/workflows/publicar.yml)
+
+**[Jogar agora](https://besenna.github.io/phishing-game/)**
+
+[![Uma mensagem falsa do banco, com quatro pistas destacadas e enganchadas por linhas de pesca, ao lado da explicação de cada uma](docs/captura.png)](https://besenna.github.io/phishing-game/)
+
 Jogo de navegador que treina profissionais de escritório a reconhecer phishing. A pessoa digita o próprio nome, assume um cargo no financeiro de uma empresa fictícia e recebe 15 mensagens ao longo de uma semana: e-mails, SMS, conversas, uma ligação, uma notificação de acesso e um cartaz com QR code.
 
 ## Como se joga
@@ -36,13 +42,16 @@ npm install
 npm run dev       # abre um servidor local que atualiza a cada mudança
 ```
 
-| Comando           | O que faz                                            |
-| ----------------- | ---------------------------------------------------- |
-| `npm run check`   | tipos, lint, formatação e testes, como no GitHub     |
-| `npm test`        | só os testes                                         |
-| `npm run format`  | formata os arquivos                                  |
-| `npm run build`   | gera a versão final em `dist/`                       |
-| `npm run preview` | mostra a versão final, para conferir antes de enviar |
+| Comando              | O que faz                                                       |
+| -------------------- | --------------------------------------------------------------- |
+| `npm run check`      | tipos, lint, formatação e testes das regras                     |
+| `npm test`           | só os testes das regras e do conteúdo                           |
+| `npm run test:telas` | joga a versão final em um navegador, no computador e no celular |
+| `npm run format`     | formata os arquivos                                             |
+| `npm run build`      | gera a versão final em `dist/`                                  |
+| `npm run preview`    | mostra a versão final, para conferir antes de enviar            |
+
+Antes do primeiro `npm run test:telas`, instale o navegador de testes com `npx playwright install chromium`.
 
 ## Organização
 
@@ -62,7 +71,7 @@ src/
   telas/              o HTML de cada tela
   estilos/            um arquivo por tela, mais o base.css
   fontes/             fontes e licenças
-testes/               testes automáticos
+testes/               testes das regras, do conteúdo e, em telas/, do jogo no navegador
 ```
 
 As regras não conhecem a tela, e as telas não decidem regras. Por isso, dá para testar o jogo sem navegador e mudar o visual sem mexer na pontuação.
@@ -108,7 +117,7 @@ O conteúdo fica em `src/dados/`. O formato, com exemplo, está em [src/dados/LE
 
 ## Detalhes técnicos
 
-- TypeScript, HTML e CSS, sem bibliotecas no navegador. As ferramentas do `package.json` (Vite, Vitest, ESLint e Prettier) servem só para desenvolver.
+- TypeScript, HTML e CSS, sem bibliotecas no navegador. As ferramentas do `package.json` (Vite, Vitest, Playwright, ESLint e Prettier) servem só para desenvolver.
 - Uma política de segurança de conteúdo (CSP) impede a página de carregar qualquer coisa de outros sites.
 - Os links das mensagens são apenas texto. O jogo não abre nenhum endereço externo.
 - Não coleta dados. O nome, o recorde, a partida atual e a lista de mensagens já vistas ficam só no `localStorage` do navegador.
@@ -116,3 +125,7 @@ O conteúdo fica em `src/dados/`. O formato, com exemplo, está em [src/dados/LE
 - Fontes Gabarito e Atkinson Hyperlegible, incluídas no projeto sob a licença SIL Open Font License 1.1.
 
 Empresas, pessoas e endereços do jogo são fictícios. Qualquer semelhança é coincidência.
+
+## Licença
+
+Código sob a licença [MIT](LICENSE). As fontes têm licença própria, a SIL Open Font License 1.1, em `src/fontes/`.

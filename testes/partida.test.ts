@@ -1,9 +1,11 @@
 import { assert, test } from "vitest";
-import { CHANCES_POR_DIA, PONTOS } from "../src/config";
+import { CHANCES_POR_DIA, MENSAGENS_POR_DIA, PONTOS } from "../src/config";
 import { idsDasPistas } from "../src/mensagens";
 import { avaliar, Partida } from "../src/partida";
-import type { Nota, ProximoPasso, Resposta } from "../src/tipos";
+import type { Nota, Resposta } from "../src/tipos";
+import { semanaFixa } from "./semana-fixa";
 
+const partidaFixa = () => new Partida({ nome: "Marina", vistos: [], rodada: semanaFixa() });
 const novaPartida = () => new Partida({ nome: "Marina", vistos: [] });
 
 function marcar(partida: Partida, id: string) {
@@ -39,31 +41,52 @@ test("uma semana perfeita atinge a pontuação máxima", () => {
   assert.strictEqual(partida.historico.length, 15);
 });
 
-test("marcar um trecho normal tira pontos, e desmarcar desfaz", () => {
-  const partida = novaPartida();
-  const normal = Object.keys(partida.mensagem.trechos).find((id) => !partida.mensagem.trechos[id].pista);
-  if (!normal) return; // esta mensagem só tem pistas
-  marcar(partida, normal);
-  const { ganho } = partida.decidir(partida.mensagem.certa);
+test("marcar um trecho normal tira pontos", () => {
+  const partida = partidaFixa();
+  marcar(partida, "ass"); // a assinatura correta de um e-mail falso
+  const { ganho, erradas } = partida.decidir("denunciar");
+  assert.deepEqual(erradas, ["ass"]);
   assert.strictEqual(ganho, PONTOS.certa + PONTOS.trechoNormalMarcado);
 });
 
-test("perder todas as chances leva ao incidente, e repetir o dia desfaz os pontos", () => {
-  const partida = novaPartida();
-  let proxima: ProximoPasso;
-  do {
-    partida.decidir("confiar");
-    proxima = partida.avancar();
-  } while (proxima === "mensagem" || proxima === "dia");
-  if (proxima === "fim") return; // a sorte pode espalhar os golpes, um por dia
+test("desmarcar um trecho desfaz o efeito", () => {
+  const partida = partidaFixa();
+  marcar(partida, "ass");
+  partida.alternarMarca();
+  assert.strictEqual(partida.decidir("denunciar").ganho, PONTOS.certa);
+});
 
-  assert.strictEqual(partida.chances, 0);
-  const { dia, inicioDoDia } = partida;
+test("cair em um golpe não dá pontos, mesmo com pistas marcadas, e tira uma chance", () => {
+  const partida = partidaFixa();
+  marcar(partida, "de");
+  const { ganho, achadas } = partida.decidir("confiar");
+  assert.deepEqual(achadas, ["de"]);
+  assert.strictEqual(ganho, 0);
+  assert.strictEqual(partida.chances, CHANCES_POR_DIA - 1);
+});
+
+test("perder todas as chances leva ao incidente, e repetir o dia desfaz os pontos", () => {
+  const partida = partidaFixa();
+  for (let i = 0; i < MENSAGENS_POR_DIA; i++) {
+    partida.decidir(partida.mensagem.certa);
+    partida.avancar();
+  }
+  const pontosDaSegunda = partida.pontos;
+  assert.strictEqual(partida.dia, 1);
+
+  partida.decidir("confiar");
+  assert.strictEqual(partida.avancar(), "mensagem");
+  partida.decidir("confiar");
+  assert.strictEqual(partida.avancar(), "incidente");
+  assert.strictEqual(partida.decisoesDoDia.length, 2);
+
+  const antes = partida.mensagensDoDia.map(({ id }) => id);
   partida.repetirDia();
-  assert.strictEqual(partida.dia, dia);
-  assert.strictEqual(partida.pontos, inicioDoDia.pontos);
+  assert.strictEqual(partida.dia, 1);
+  assert.strictEqual(partida.pontos, pontosDaSegunda);
   assert.strictEqual(partida.chances, CHANCES_POR_DIA);
   assert.strictEqual(partida.decisoesDoDia.length, 0);
+  for (const { id } of partida.mensagensDoDia) assert.notInclude(antes, id);
 });
 
 test("uma partida salva continua do começo do dia, com as mesmas mensagens", () => {
