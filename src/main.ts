@@ -5,6 +5,7 @@ import "./estilos/capa.css";
 import "./estilos/jogo.css";
 import "./estilos/folha.css";
 import { gravar, ler } from "./armazenamento";
+import { evitarCopiaAntiga } from "./copia-antiga";
 import { idValido } from "./mensagens";
 import { Partida } from "./partida";
 import { calcularPerfil, pontoFraco } from "./perfil";
@@ -137,3 +138,4 @@ addEventListener("resize", () => {
 });
 
 mostrarCapa(ler());
+evitarCopiaAntiga();

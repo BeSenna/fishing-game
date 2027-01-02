@@ -37,6 +37,8 @@ Na primeira vez, **antes de enviar o código**, abra **Settings > Pages** e esco
 
 O endereço é `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`. Acompanhe a publicação na aba **Actions**.
 
+Se você tem um blog Jekyll com o tema Chirpy em `SEU-USUARIO.github.io`, inclua `"/NOME-DO-REPOSITORIO"` em `pwa.cache.deny_paths`, no `_config.yml` do blog, **antes** de publicar. Sem isso, o blog pode guardar uma cópia do jogo no navegador e continuar mostrando a versão antiga, ou até um erro 404.
+
 ## Rodar no seu computador
 
 Requer Node.js 22.12 ou mais recente.
@@ -67,6 +69,7 @@ src/
   main.ts             liga os eventos às regras e às telas
   tipos.ts            formatos de dados do jogo
   config.ts           dias, chances e pontos
+  copia-antiga.ts     apaga cópias velhas do jogo guardadas por outro site do mesmo endereço
   partida.ts          estado e regras, sem contato com a tela
   perfil.ts           descobre o ponto fraco do jogador
   sorteio.ts          escolha das mensagens de cada partida

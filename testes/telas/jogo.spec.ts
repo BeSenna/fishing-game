@@ -173,3 +173,14 @@ test("o que vazou na terça volta na quinta, e o relatório mostra o ponto fraco
   expect(explicou).toBe(true);
   await expect(page.getByRole("heading", { name: "Seu ponto fraco: o medo" })).toBeVisible();
 });
+
+test("apaga a cópia antiga do jogo guardada no navegador", async ({ page }) => {
+  await page.goto("./");
+  await page.evaluate(async () => {
+    const cache = await caches.open("blog");
+    await cache.put(location.href, new Response("404"));
+  });
+  const copias = () => page.evaluate(async () => (await (await caches.open("blog")).keys()).length);
+  expect(await copias()).toBe(1);
+  await expect.poll(copias).toBe(0);
+});
