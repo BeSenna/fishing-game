@@ -1,6 +1,7 @@
 /* Confere se os endereços inventados do jogo têm dono na vida real.
 
    O jogo mostra alguns deles como golpe, então não podem ser de ninguém.
+   Sem argumentos, confere todos. Para conferir só alguns: npm run dominios -- a.com b.net
    Usa o RDAP, a consulta pública dos registros de domínio: 404 quer dizer livre. */
 
 import { readdir, readFile } from "node:fs/promises";
@@ -44,15 +45,19 @@ async function consultar(dominio, servidor) {
   return "não deu para conferir";
 }
 
+async function dominiosDoJogo(terminacoes) {
+  const arquivos = (await readdir(PASTA)).filter((nome) => nome.endsWith(".ts"));
+  const textos = await Promise.all(arquivos.map((nome) => readFile(new URL(nome, PASTA), "utf8")));
+  return [...extrairDominios(textos.join("\n"), terminacoes)].sort();
+}
+
 async function principal() {
   const { services } = await (await fetch(LISTA_DE_SERVIDORES)).json();
   const servidores = new Map(services.flatMap(([terminacoes, [url]]) => terminacoes.map((t) => [t, url])));
   servidores.delete("zip"); // no jogo, .zip é sempre um arquivo
-  const terminacoes = new Set(servidores.keys());
 
-  const arquivos = (await readdir(PASTA)).filter((nome) => nome.endsWith(".ts"));
-  const textos = await Promise.all(arquivos.map((nome) => readFile(new URL(nome, PASTA), "utf8")));
-  const dominios = [...extrairDominios(textos.join("\n"), terminacoes)].sort();
+  const pedidos = process.argv.slice(2);
+  const dominios = pedidos.length > 0 ? pedidos : await dominiosDoJogo(new Set(servidores.keys()));
 
   const problemas = [];
   for (const dominio of dominios) {

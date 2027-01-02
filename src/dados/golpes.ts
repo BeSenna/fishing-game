@@ -445,7 +445,7 @@ export const GOLPES: Golpe[] = [
     variacoes: {
       l: [{ q: "no elevador" }, { q: "na copa" }, { q: "no estacionamento" }, { q: "ao lado da impressora" }],
       w: ["Só para os 30 primeiros.", "Válido somente hoje.", "Não deixe para depois."],
-      d: ["pesquisa-premiada.click", "miguelescote-beneficios.shop", "cadastro-rapido.info"],
+      d: ["pesquisa-premiada.click", "miguelescote-beneficios.click", "cadastro-rapido.info"],
       t: [
         {
           ti: "Responda e ganhe um vale de R$ 200!",
@@ -533,7 +533,7 @@ export const GOLPES: Golpe[] = [
           tx: "Seu nome saiu para uma viagem com acompanhante.",
         },
       ],
-      d: ["clube-vantagens.click", "brindes-hoje.shop", "recompensa-br.info"],
+      d: ["clube-vantagens.click", "brindes-para-hoje.click", "recompensa-br.info"],
       p: ["O resgate termina em 1 hora.", "Restam 3 unidades.", "Sem resposta hoje, o prêmio passa para outra pessoa."],
       b: ["Resgatar agora", "Quero meu prêmio"],
     },
@@ -1121,10 +1121,10 @@ export const GOLPES: Golpe[] = [
     id: "assinatura-falsa",
     nivel: 3,
     canal: "E-mail",
-    quem: "Firmalume",
+    quem: "Firmapapiro",
     assunto: "{t.as}",
     situacao: "Você não está esperando nenhum documento para assinar.",
-    de: "Firmalume [[de|<assinaturas@{d.d}>]]",
+    de: "Firmapapiro [[de|<assinaturas@{d.d}>]]",
     corpo: ["Olá, {nome}.", "[[doc|{t.tx}]]", "[[link|Ler e assinar]]", "[[val|{p}]]"],
     trechos: {
       de: { tipo: "texto", revela: "O domínio é {d.d}", pista: "{d.ex}" },
@@ -1136,7 +1136,7 @@ export const GOLPES: Golpe[] = [
       link: {
         tipo: "link",
         revela: "O link leva para https://{d.d}/assinar",
-        pista: "O endereço oficial é firmalume.com.br. Este é uma cópia.",
+        pista: "O endereço oficial é firmapapiro.com.br. Este é uma cópia.",
       },
       val: { tipo: "texto", revela: "Prazo informado na mensagem" },
     },
@@ -1147,12 +1147,12 @@ export const GOLPES: Golpe[] = [
     licao: "Serviços conhecidos também são imitados. Confira o domínio e se você esperava aquele documento.",
     variacoes: {
       d: [
-        { d: "firrnalume.com.br", ex: "Está escrito “firrnalume”, com R e N no lugar do M." },
-        { d: "firmalume-assina.com", ex: "O domínio é firmalume-assina.com, e não firmalume.com.br." },
-        { d: "firmallume.com.br", ex: "Há um L a mais: “firmallume”." },
+        { d: "firrnapapiro.com.br", ex: "Está escrito “firrnapapiro”, com R e N no lugar do M." },
+        { d: "firmapapiro-assina.com", ex: "O domínio é firmapapiro-assina.com, e não firmapapiro.com.br." },
+        { d: "firmapappiro.com.br", ex: "Há um P a mais: “firmapappiro”." },
         {
-          d: "firmalume.com.br.assina-doc-br.net",
-          ex: "O final é assina-doc-br.net. O “firmalume.com.br” do começo é só enfeite.",
+          d: "firmapapiro.com.br.assina-doc-br.net",
+          ex: "O final é assina-doc-br.net. O “firmapapiro.com.br” do começo é só enfeite.",
         },
       ],
       p: ["O documento fica disponível por 2 dias.", "Assine até amanhã.", "Prazo: 24 horas."],

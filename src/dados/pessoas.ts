@@ -48,9 +48,9 @@ export const CONTATOS = [
     pri: "Renan",
     a: "o",
     A: "O",
-    emp: "Firmalume",
+    emp: "Firmapapiro",
     art: "o",
-    dom: "firmalume.com.br",
+    dom: "firmapapiro.com.br",
     mail: "renan.pires",
   },
 ];
