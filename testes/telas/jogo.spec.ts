@@ -42,10 +42,14 @@ async function comecar(page: Page, nome: string) {
 async function mensagensDoDia(page: Page): Promise<Mensagem[]> {
   const texto = await page.evaluate((chave) => localStorage.getItem(chave), CHAVE);
   const { jogo } = JSON.parse(texto ?? "{}") as DadosSalvos;
-  return (jogo?.rodada[jogo.dia] ?? []).map(montarMensagem);
+  return (jogo?.rodada[jogo.dia] ?? []).map((sorteada) => montarMensagem(sorteada));
 }
 
 const decidir = (page: Page, escolha: string) => page.locator(`[data-decisao="${escolha}"]`).click();
+const confirmar = async (page: Page, contato: "agenda" | "mensagem") => {
+  await page.locator('[data-acao="confirmar"]').click();
+  await page.locator(`[data-contato="${contato}"]`).click();
+};
 const avancar = (page: Page) => page.locator('[data-acao="avancar"]').click();
 
 test("a capa avisa que tudo é fictício", async ({ page }) => {
@@ -71,12 +75,14 @@ test("uma semana perfeita chega ao relatório com 100%", async ({ page }) => {
       }
       const fechar = page.getByRole("button", { name: "Fechar", exact: true });
       if (await fechar.isVisible()) await fechar.click();
-      await decidir(page, mensagem.certa);
+      if (mensagem.certa === "confirmar") await confirmar(page, "agenda");
+      else await decidir(page, mensagem.certa);
       await avancar(page);
     }
   }
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nenhuma isca mordida");
   await expect(page.locator(".folha")).toContainText("(100%)");
+  await expect(page.getByRole("heading", { name: "Nenhum ponto fraco apareceu" })).toBeVisible();
 });
 
 test("cair em dois golpes para a empresa, e o dia recomeça", async ({ page }) => {
@@ -126,4 +132,44 @@ test("nada passa da largura da tela", async ({ page }) => {
   expect(await sobra()).toBeLessThanOrEqual(0);
   await decidir(page, "denunciar");
   expect(await sobra()).toBeLessThanOrEqual(0);
+});
+
+test("confirmar pelo contato da mensagem faz o golpista confirmar", async ({ page }) => {
+  await continuarNaTerca(page);
+  await confirmar(page, "mensagem");
+  await expect(page.getByRole("heading", { name: "Quem confirmou foi o golpista" })).toBeVisible();
+  await expect(page.locator(".conversa")).toContainText("Confirmado, é do banco.");
+});
+
+test("confirmar pela agenda evita o golpe, e dá para voltar antes de escolher", async ({ page }) => {
+  await continuarNaTerca(page);
+  await page.locator('[data-acao="confirmar"]').click();
+  await page.getByRole("button", { name: "Voltar" }).click();
+  await expect(page.getByRole("heading", { name: "O que você faz?" })).toBeVisible();
+  await confirmar(page, "agenda");
+  await expect(page.getByRole("heading", { name: "Você escapou" })).toBeVisible();
+  await expect(page.locator(".conversa")).toContainText("Sua conta está normal.");
+});
+
+test("o que vazou na terça volta na quinta, e o relatório mostra o ponto fraco", async ({ page }) => {
+  await continuarNaTerca(page);
+  await decidir(page, "confiar");
+  await expect(page.locator(".volta")).toContainText("ainda pode voltar");
+  await avancar(page);
+
+  let explicou = false;
+  while (await page.locator(".dias .hoje").isVisible()) {
+    // a pista que liga os dois golpes só aparece depois da decisão
+    await expect(page.locator(".volta")).toHaveCount(0);
+    await decidir(page, "denunciar");
+    const volta = page.locator(".volta");
+    if (await volta.isVisible()) {
+      await expect(volta).toContainText("na terça");
+      await expect(page.locator(".dias .hoje")).toHaveText("Quinta");
+      explicou = true;
+    }
+    await avancar(page);
+  }
+  expect(explicou).toBe(true);
+  await expect(page.getByRole("heading", { name: "Seu ponto fraco: o medo" })).toBeVisible();
 });

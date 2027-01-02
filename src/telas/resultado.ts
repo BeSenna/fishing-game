@@ -1,6 +1,7 @@
 /* O que aparece depois de cada decisão, na mesma tela da mensagem. */
 
 import { DIAS } from "../config";
+import { VAZAMENTOS } from "../dados/vazamentos";
 import type { Partida } from "../partida";
 import type { Mensagem, Resposta, Resultado } from "../tipos";
 import { escapar, plural } from "../util";
@@ -17,7 +18,14 @@ const ACERTOS: Record<Resposta, TituloETexto> = {
   confiar: ["Era de verdade", "Você confiou na hora certa, e o trabalho seguiu."],
 };
 
-function tituloETexto(mensagem: Mensagem, { nota, mordeu, escolha }: Resultado): TituloETexto {
+const DEU_SORTE: TituloETexto = [
+  "Era de verdade, por sorte",
+  "Quem responde pela própria mensagem é quem a enviou. Se fosse um golpista, ele também diria que sim.",
+];
+
+function tituloETexto(mensagem: Mensagem, { nota, mordeu, escolha, contato }: Resultado): TituloETexto {
+  if (mordeu && contato === "mensagem") return ["Quem confirmou foi o golpista", mensagem.caiu ?? ""];
+  if (contato === "mensagem") return DEU_SORTE;
   if (mordeu) return ["Você mordeu a isca", mensagem.caiu ?? ""];
   if (nota === "bom") return ACERTOS[escolha];
   if (mensagem.certa === "confiar") {
@@ -34,6 +42,28 @@ function tituloETexto(mensagem: Mensagem, { nota, mordeu, escolha }: Resultado):
         "Você escapou",
         "Avisar a TI evitou o prejuízo. Uma ligação para o número conhecido descobriria na hora se o pedido era real.",
       ];
+}
+
+/* A conversa com quem atendeu. Uma pessoa de verdade e um golpista dizem "sim" do mesmo jeito. */
+function conversa({ ligacao }: Mensagem, quem: string, { contato }: Resultado) {
+  if (!contato) return "";
+  const resposta = contato === "mensagem" && "golpista" in ligacao ? ligacao.golpista : ligacao.atende;
+  return `
+    <div class="conversa">
+      <p><b>Você:</b> Oi, essa mensagem é verdadeira mesmo?</p>
+      <p><b>${escapar(quem)}:</b> ${resposta}</p>
+    </div>`;
+}
+
+const quemAtendeu = (mensagem: Mensagem, { contato }: Resultado) =>
+  contato === "agenda" ? mensagem.ligacao.agenda.split(",")[0] : "Resposta";
+
+/* Avisa que o que vazou pode voltar, ou explica de onde veio um golpe que voltou. */
+function ligacaoEntreGolpes(mensagem: Mensagem, { mordeu }: Resultado, { chances, dia }: Partida) {
+  const volta = mensagem.volta ? `<p class="volta">${escapar(mensagem.volta)}</p>` : "";
+  const aindaVolta = mordeu && mensagem.vazou && chances > 0 && dia < DIAS.length - 1;
+  if (!aindaVolta) return volta;
+  return `${volta}<p class="volta">O golpista agora tem ${VAZAMENTOS[mensagem.vazou].conseguiu}. Isso ainda pode voltar.</p>`;
 }
 
 function textoDoGanho({ mordeu, ganho }: Resultado, chances: number) {
@@ -95,7 +125,9 @@ export function mostrarResultado(partida: Partida, resultado: Resultado) {
   buscar(".painel").innerHTML = `
     <div class="resultado ${resultado.mordeu ? "mordeu" : ""}" tabindex="-1">
       <h2>${titulo}</h2>
+      ${conversa(mensagem, quemAtendeu(mensagem, resultado), resultado)}
       <p>${texto}</p>
+      ${ligacaoEntreGolpes(mensagem, resultado, partida)}
       <p class="ganho">${textoDoGanho(resultado, partida.chances)}</p>
       ${listaDePistas(mensagem, resultado)}
       ${listaDeErradas(mensagem, resultado)}

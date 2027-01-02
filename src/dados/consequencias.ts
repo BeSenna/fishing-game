@@ -1,0 +1,293 @@
+/* Golpes que só aparecem se o jogador caiu em outro antes, usando o que vazou.
+
+   Não entram no sorteio. Além das variações, podem usar {origem.dia} e {origem.assunto},
+   que são o dia e o assunto do golpe que deu certo. */
+
+import type { Consequencia, Vazamento } from "../tipos";
+import { COLEGAS, PARECIDOS } from "./pessoas";
+
+export const CONSEQUENCIAS: Record<Vazamento, Consequencia> = {
+  senha: {
+    id: "conversa-lida",
+    nivel: 3,
+    gatilho: "confianca",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "{c.nome}, ramal interno",
+      atende: "Falamos disso, mas não mandei esse e-mail. Como sabem da nossa conversa?",
+      golpista: "Fui eu, sim. Você leu a nossa conversa, lembra?",
+    },
+    canal: "E-mail",
+    quem: "{c.nome}, {c.setor}",
+    assunto: "Re: {t.as}",
+    situacao: "Você e {c.nome} trocaram e-mails sobre isso ontem.",
+    de: "{c.nome} [[de|<{c.mail}@{d.d}>]]",
+    corpo: [
+      "Oi, {nome}.",
+      "[[sabe|{t.tx}]]",
+      "[[pag|Só mudou uma coisa: o pagamento de R$ {x} vai para a conta abaixo.]]",
+      "[[pra|Consegue fazer ainda hoje?]]",
+      "{c.pri}",
+    ],
+    trechos: {
+      de: { tipo: "texto", revela: "O domínio é {d.d}", pista: "{d.ex}" },
+      sabe: {
+        tipo: "texto",
+        revela: "Detalhes verdadeiros de uma conversa de vocês",
+        pista: "Saber da conversa não prova nada: quem tem a sua senha também lê os seus e-mails.",
+      },
+      pag: {
+        tipo: "texto",
+        revela: "Mudança da conta que vai receber",
+        pista: "O golpista esperou a conversa certa para trocar só um detalhe: o destino do dinheiro.",
+      },
+      pra: { tipo: "texto", revela: "Pede para fazer no mesmo dia", pista: "A pressa evita que você ligue antes." },
+    },
+    certa: "denunciar",
+    confiar: "Pagar na conta indicada",
+    golpe: "Conversa lida com a sua senha",
+    caiu: "O golpista lia seus e-mails havia dias e só esperou a hora certa.",
+    volta: "Este golpe só existiu porque, na {origem.dia}, você entregou sua senha em “{origem.assunto}”.",
+    licao: "Uma senha vazada continua valendo até ser trocada. Troque na hora e avise a TI, mesmo com vergonha.",
+    variacoes: {
+      c: COLEGAS,
+      d: PARECIDOS,
+      x: ["4.150", "6.890", "9.300"],
+      t: [
+        { as: "Orçamento dos estandes", tx: "Como você disse ontem, o orçamento dos estandes está aprovado." },
+        { as: "Compra das cadeiras", tx: "Fechei a compra das oito cadeiras de que falamos ontem." },
+      ],
+    },
+  },
+
+  cartao: {
+    id: "cartao-clonado",
+    nivel: 2,
+    gatilho: "medo",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "Banco Malone, número do verso do cartão",
+      atende: "Não ligamos para você. Mas vejo compras estranhas: vamos bloquear este cartão já.",
+      golpista: "É do banco, claro. Como eu teria o número do seu cartão?",
+    },
+    canal: "Ligação",
+    estilo: "balao",
+    quem: "“{p}, do Banco Malone”",
+    assunto: "Ligação de número externo",
+    de: "[[de|Número externo que você não conhece]]",
+    corpo: [
+      "{nome}? Aqui é {p}, do Banco Malone.",
+      "[[sabe|Seu cartão termina em {f} e vence em {v}, certo?]]",
+      "Tentaram {t}.",
+      "[[cod|Para bloquear, me diga {q}.]]",
+    ],
+    trechos: {
+      de: {
+        tipo: "texto",
+        revela: "Não é o número do verso do cartão",
+        pista: "Desligue e ligue você para o número do verso do cartão.",
+      },
+      sabe: {
+        tipo: "texto",
+        revela: "Os dados do cartão estão certos",
+        pista: "Quem roubou os dados do cartão sabe recitá-los. Isso não prova que é o banco.",
+      },
+      cod: {
+        tipo: "texto",
+        revela: "Pede a única parte que falta",
+        pista: "O banco nunca pede senha nem código para bloquear um cartão.",
+      },
+    },
+    certa: "denunciar",
+    confiar: "Passar a informação para bloquear",
+    golpe: "Cartão vazado, falso banco",
+    caiu: "Era a peça que faltava. Com ela, o limite do cartão acabou em quinze minutos.",
+    volta: "Quem ligou sabia do seu cartão porque, na {origem.dia}, você informou os dados em “{origem.assunto}”.",
+    licao: "Digitou o cartão em um site falso? Bloqueie no aplicativo na mesma hora, antes que alguém “ajude”.",
+    variacoes: {
+      p: ["Renata", "Fabrício", "Solange"],
+      f: ["4417", "9032", "2758"],
+      v: ["março", "outubro"],
+      t: ["comprar um celular de R$ 5.200", "pagar um hotel de R$ 3.100"],
+      q: ["a sua senha", "o código que chegou por SMS", "os três números do verso"],
+    },
+  },
+
+  dados: {
+    id: "dados-vazados",
+    nivel: 2,
+    gatilho: "medo",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "Jurídico, ramal interno",
+      atende: "Ninguém cobra assim. Estão usando seus dados para assustar você.",
+      golpista: "Os dados são seus, não são? Então a dívida também é.",
+    },
+    canal: "E-mail",
+    quem: "{r}",
+    assunto: "{nomeado}",
+    de: "{r} [[de|<cobranca@{d}>]]",
+    corpo: [
+      "Prezado(a) {nome},",
+      "[[sabe|CPF com final {f}, nascimento no mês de {m}, endereço confirmado.]]",
+      "{t}",
+      "[[amea|{a}]]",
+      "[[link|Negociar agora]]",
+    ],
+    trechos: {
+      de: {
+        tipo: "texto",
+        revela: "O domínio é {d}",
+        pista: "Você nunca teve relação com esta empresa, e o domínio não diz quem ela é.",
+      },
+      sabe: {
+        tipo: "texto",
+        revela: "Seus dados verdadeiros",
+        pista: "Dados corretos assustam, mas só mostram que eles vazaram.",
+      },
+      amea: {
+        tipo: "texto",
+        revela: "Ameaça com prazo",
+        pista: "Seus dados mais uma ameaça: a mistura serve para você pagar sem conferir.",
+      },
+      link: {
+        tipo: "link",
+        revela: "O link leva para https://{d}/pix",
+        pista: "Leva direto a um Pix, sem contrato nem número de processo.",
+      },
+    },
+    certa: "denunciar",
+    confiar: "Negociar a dívida",
+    golpe: "Cobrança falsa com seus dados",
+    caiu: "A dívida não existia. Você pagou para se livrar de uma cobrança inventada.",
+    volta: "A mensagem trazia seus dados porque, na {origem.dia}, você os entregou em “{origem.assunto}”.",
+    licao:
+      "Depois de um vazamento, desconfie de quem “já sabe tudo” sobre você. Consulte dívidas só em canais oficiais.",
+    variacoes: {
+      r: ["Recupera Crédito Já", "Central de Acordos"],
+      nomeado: ["Dívida em seu nome", "Seu CPF será negativado"],
+      d: ["acordo-facil-cpf.info", "negocia-hoje-br.top"],
+      f: ["41", "87", "06"],
+      m: ["maio", "agosto"],
+      t: ["Há um empréstimo de R$ 2.870 em aberto.", "Consta uma compra parcelada não paga de R$ 1.940."],
+      a: ["Sem acordo hoje, seu salário será bloqueado.", "Em duas horas, o caso vai para a Justiça."],
+    },
+  },
+
+  computador: {
+    id: "falso-antivirus",
+    nivel: 2,
+    gatilho: "medo",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "TI, ramal 2200",
+      atende: "Não é nossa equipe. Desligue o computador da tomada, estamos indo aí!",
+      golpista: "Somos a empresa contratada pela sua TI. Não desligue nada.",
+    },
+    canal: "Ligação",
+    estilo: "balao",
+    quem: "“{p}, suporte técnico”",
+    assunto: "Ligação de número externo",
+    de: "[[de|Número externo, não é o ramal 2200]]",
+    corpo: [
+      "Bom dia, {nome}. Sou {p}, da {e}.",
+      "[[sabe|Seu computador, o {m}, está com vírus desde {origem.dia}.]]",
+      "[[ace|{a}]]",
+      "[[paga|{q}]]",
+    ],
+    trechos: {
+      de: {
+        tipo: "texto",
+        revela: "A chamada vem de fora da empresa",
+        pista: "A TI liga do ramal 2200. Qualquer outro número pede que você desligue e ligue de volta.",
+      },
+      sabe: {
+        tipo: "texto",
+        revela: "O nome do computador e o dia estão certos",
+        pista: "Só quem colocou o vírus saberia o dia exato em que ele entrou.",
+      },
+      ace: {
+        tipo: "texto",
+        revela: "Pede o controle do computador",
+        pista: "Dar acesso agora completa a invasão que começou antes.",
+      },
+      paga: {
+        tipo: "texto",
+        revela: "Cobra pela solução",
+        pista: "Primeiro eles criam o problema, depois vendem a cura.",
+      },
+    },
+    certa: "denunciar",
+    confiar: "Aceitar a ajuda",
+    golpe: "Falso suporte depois do vírus",
+    caiu: "Você pagou a quem colocou o vírus e ainda entregou o controle do computador.",
+    volta: "Sabiam do vírus porque ele entrou na {origem.dia}, quando você confiou em “{origem.assunto}”.",
+    licao: "Desconfiou que abriu um vírus? Tire o computador da rede e ligue para a TI antes que o golpista ligue.",
+    variacoes: {
+      p: ["Wagner", "Débora", "Cléber"],
+      e: ["Proteção Digital Umari", "Suporte Técnico Jacundá"],
+      m: ["FIN-07", "FINANCEIRO-3"],
+      a: ["Instale este programa para eu entrar e limpar.", "Me dê o controle da tela por dez minutos."],
+      q: ["A limpeza custa R$ 890, por Pix.", "Cobramos só R$ 640, pagos agora."],
+    },
+  },
+
+  dinheiro: {
+    id: "falsa-recuperacao",
+    nivel: 2,
+    gatilho: "ganho",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "Banco Malone, número do verso do cartão",
+      atende: "Não cobramos para devolver dinheiro. O pedido de devolução é feito com a gente, de graça.",
+      golpista: "Somos parceiros do banco. Sem a taxa, o valor se perde hoje.",
+    },
+    canal: "E-mail",
+    quem: "{r}",
+    assunto: "{s}",
+    de: "{r} [[de|<atendimento@{d}>]]",
+    corpo: [
+      "Olá, {nome}.",
+      "[[sabe|Sabemos que você perdeu dinheiro em um golpe na {origem.dia}.]]",
+      "{t}",
+      "[[taxa|{q}]]",
+      "[[pra|{a}]]",
+    ],
+    trechos: {
+      de: {
+        tipo: "texto",
+        revela: "O domínio é {d}",
+        pista: "Não é o seu banco. Só o banco pode abrir o pedido de devolução de um Pix.",
+      },
+      sabe: {
+        tipo: "texto",
+        revela: "Eles sabem do golpe e do dia",
+        pista: "Você não contou isso a eles. Quem sabe do golpe costuma ser quem aplicou o golpe.",
+      },
+      taxa: {
+        tipo: "texto",
+        revela: "Cobra antes de devolver",
+        pista: "Recuperar dinheiro pelo banco não tem taxa.",
+      },
+      pra: {
+        tipo: "texto",
+        revela: "Prazo curto",
+        pista: "A vontade de recuperar logo é a isca da vez.",
+      },
+    },
+    certa: "denunciar",
+    confiar: "Pagar a taxa e recuperar o valor",
+    golpe: "Falsa recuperação de dinheiro",
+    caiu: "Você pagou a taxa e perdeu mais uma vez. Quem cai em um golpe entra na lista dos próximos.",
+    volta: "Procuraram você porque, na {origem.dia}, o golpe “{origem.assunto}” deu certo.",
+    licao: "Perdeu dinheiro? Fale com o seu banco na hora e peça a devolução pelo MED. Ninguém sério cobra por isso.",
+    variacoes: {
+      r: ["Resgate Seguro", "Central do Lesado", "Recupera Pix"],
+      s: ["Seu dinheiro pode voltar", "Localizamos o valor que você perdeu"],
+      d: ["resgate-do-pix-br.info", "volta-meu-dinheiro-br.top"],
+      t: ["Rastreamos o valor, e ele está bloqueado para devolução.", "Já recuperamos o dinheiro de 1.300 pessoas."],
+      q: ["Basta pagar a taxa de liberação de R$ 89.", "Cobramos só o custo do processo: R$ 120."],
+      a: ["O prazo termina hoje.", "Depois de 24 horas, não é mais possível."],
+    },
+  },
+};

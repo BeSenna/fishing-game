@@ -8,6 +8,13 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
   {
     id: "fornecedor-conta-nova",
     nivel: 3,
+    gatilho: "confianca",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "{c.nome}, número do cadastro",
+      atende: "Não mudamos de conta! Alguém entrou no meu e-mail.",
+      golpista: "Confirmo, é a conta nova. Pode pagar.",
+    },
     canal: "E-mail",
     quem: "{c.emp}",
     assunto: "Re: Fatura do mês, novos dados bancários",
@@ -59,6 +66,13 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
   {
     id: "diretoria-invadida",
     nivel: 3,
+    gatilho: "autoridade",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "{c.nome}, celular da agenda",
+      atende: "Que boleto? Não escrevi e-mail nenhum hoje.",
+      golpista: "Confirmo. Pague logo e não comente com ninguém.",
+    },
     canal: "E-mail",
     quem: "{c.nome}, {c.cargo}",
     assunto: "{as}",
@@ -116,6 +130,13 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
   {
     id: "dados-de-funcionarios",
     nivel: 3,
+    gatilho: "autoridade",
+    vazou: "dados",
+    ligacao: {
+      agenda: "{c.nome}, celular da agenda",
+      atende: "Eu não pedi isso. Não mande nada para ninguém!",
+      golpista: "Pedi, sim. Estou com pressa, mande como estiver.",
+    },
     canal: "E-mail",
     quem: "{c.nome}, {c.cargo}",
     assunto: "{t.as}",
@@ -163,6 +184,13 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
   {
     id: "colega-pede-pix",
     nivel: 2,
+    gatilho: "confianca",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "{c.nome}, celular da agenda",
+      atende: "Eu? Não pedi dinheiro. Deixei meu computador aberto em algum lugar...",
+      golpista: "Sou eu, pode confiar. É urgente mesmo.",
+    },
     canal: "Chat",
     estilo: "balao",
     quem: "{c.nome}, {c.setor}",
@@ -210,6 +238,13 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
   {
     id: "parceiro-envia-virus",
     nivel: 3,
+    gatilho: "confianca",
+    vazou: "computador",
+    ligacao: {
+      agenda: "{c.nome}, número do cadastro",
+      atende: "Não enviei arquivo nenhum. Não abra, por favor.",
+      golpista: "Enviei, sim. Pode abrir, a senha está no e-mail.",
+    },
     canal: "E-mail",
     quem: "{c.emp}",
     assunto: "{t.as}",
@@ -260,6 +295,13 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
   {
     id: "desvio-de-salario",
     nivel: 3,
+    gatilho: "confianca",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "{c.nome}, ramal interno",
+      atende: "Não pedi troca de conta! Meu banco é o mesmo de sempre.",
+      golpista: "Confirmo os dados novos. Agradeço a ajuda!",
+    },
     canal: "E-mail",
     quem: "{c.nome}, {c.setor}",
     assunto: "{as}",
@@ -307,6 +349,13 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
   {
     id: "acesso-para-prestador",
     nivel: 3,
+    gatilho: "confianca",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "{c.nome}, ramal interno",
+      atende: "Não contratamos ninguém. Não crie acesso nenhum.",
+      golpista: "Pode criar, está tudo combinado.",
+    },
     canal: "E-mail",
     quem: "{c.nome}, {c.setor}",
     assunto: "{as}",
@@ -358,6 +407,13 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
   {
     id: "devolucao-conta-trocada",
     nivel: 3,
+    gatilho: "pressa",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "{r.q}, telefone do cadastro",
+      atende: "Não pedimos devolução. Nosso e-mail deve ter sido invadido.",
+      golpista: "Confirmado. Devolva hoje, por favor.",
+    },
     canal: "E-mail",
     quem: "{r.q}, cliente",
     assunto: "{as}",
@@ -408,6 +464,13 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
   {
     id: "voz-clonada",
     nivel: 3,
+    gatilho: "autoridade",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "{c.nome}, número da agenda",
+      atende: "Eu não liguei para você hoje. Que história é essa?",
+      golpista: "Você não está reconhecendo a minha voz? Faça logo o que pedi.",
+    },
     canal: "Ligação",
     estilo: "balao",
     quem: "{c.nome}, {c.cargo}",
@@ -475,6 +538,13 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
   {
     id: "arquivo-de-conhecido",
     nivel: 3,
+    gatilho: "confianca",
+    vazou: "computador",
+    ligacao: {
+      agenda: "{c.nome}, ligação de voz",
+      atende: "Não mandei nada! Meu WhatsApp está enviando isso sozinho.",
+      golpista: "Mandei, sim. Abre no computador que funciona.",
+    },
     canal: "Chat",
     estilo: "balao",
     quem: "{c.nome}, {c.setor}",

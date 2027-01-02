@@ -8,6 +8,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "suporte-ti-falso",
     nivel: 1,
+    gatilho: "pressa",
+    vazou: "senha",
+    ligacao: {
+      agenda: "TI, ramal 2200",
+      atende: "Não mandamos nada disso. Sua caixa está normal. Não clique!",
+      golpista: "Sim, é o suporte. Clique logo, antes que o sistema apague tudo.",
+    },
     canal: "E-mail",
     quem: "Suporte de TI",
     assunto: "{t.as}",
@@ -79,6 +86,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "sms-taxa-entrega",
     nivel: 1,
+    gatilho: "curiosidade",
+    vazou: "cartao",
+    ligacao: {
+      agenda: "Vaivém Cargas, telefone do contrato",
+      atende: "Não há nenhuma entrega no seu nome, e nunca cobramos taxa por SMS.",
+      golpista: "Aqui é da entrega, sim. O pacote volta hoje se a taxa não for paga.",
+    },
     canal: "SMS",
     estilo: "balao",
     quem: "Número desconhecido",
@@ -137,6 +151,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "anexo-disfarcado",
     nivel: 1,
+    gatilho: "medo",
+    vazou: "computador",
+    ligacao: {
+      agenda: "Seu colega de compras, ramal interno",
+      atende: "Este fornecedor não existe no nosso cadastro. Não abra o arquivo.",
+      golpista: "Confirmo a dívida. Os detalhes estão no anexo, é só abrir.",
+    },
     canal: "E-mail",
     quem: "{r.q}",
     assunto: "{r.as}",
@@ -196,6 +217,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "dominio-parecido",
     nivel: 3,
+    gatilho: "confianca",
+    vazou: "senha",
+    ligacao: {
+      agenda: "{c.nome}, celular da agenda",
+      atende: "Eu não mandei arquivo nenhum. De que endereço veio isso?",
+      golpista: "Fui eu, sim. Pode abrir, estou esperando sua resposta.",
+    },
     canal: "E-mail",
     quem: "{c.nome}, {c.cargo}",
     assunto: "{t.as}",
@@ -252,6 +280,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "chefe-numero-novo",
     nivel: 2,
+    gatilho: "autoridade",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "{c.nome}, número antigo da agenda",
+      atende: "Meu número é este mesmo, não mudei nada. E não pedi Pix nenhum!",
+      golpista: "Sou eu, sim. Anda logo, depois eu explico.",
+    },
     canal: "Chat",
     estilo: "balao",
     quem: "“{c.pri}”, número novo",
@@ -312,6 +347,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "aprovacao-por-cansaco",
     nivel: 2,
+    gatilho: "pressa",
+    vazou: "senha",
+    ligacao: {
+      agenda: "TI, ramal 2200",
+      atende: "Não é teste nosso. Alguém está com a sua senha. Negue e troque agora.",
+      golpista: "Manutenção da TI. Aprove para os avisos pararem.",
+    },
     canal: "Notificação",
     quem: "Aplicativo de acesso",
     assunto: "Aprovar entrada na sua conta?",
@@ -353,6 +395,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "codigo-por-telefone",
     nivel: 2,
+    gatilho: "medo",
+    vazou: "senha",
+    ligacao: {
+      agenda: "TI, ramal 2200",
+      atende: "Ninguém daqui ligou para você. Não passe o código!",
+      golpista: "Claro que sou da TI. Estamos perdendo tempo, qual é o código?",
+    },
     canal: "Ligação",
     estilo: "balao",
     quem: "“{p}, da TI”",
@@ -413,6 +462,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "qr-code-falso",
     nivel: 2,
+    gatilho: "curiosidade",
+    vazou: "dados",
+    ligacao: {
+      agenda: "Recepção, ramal interno",
+      atende: "Não sabemos quem colou isso. Vamos tirar agora.",
+      golpista: "É oficial, pode escanear. Está quase acabando.",
+    },
     canal: "Cartaz",
     estilo: "cartaz",
     quem: "Cartaz {l.q}",
@@ -482,6 +538,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "premio-falso",
     nivel: 1,
+    gatilho: "ganho",
+    vazou: "cartao",
+    ligacao: {
+      agenda: "Célia Prado, sala do RH",
+      atende: "Não temos sorteio nenhum. Isso é golpe.",
+      golpista: "Parabéns de novo! Só falta validar o cartão.",
+    },
     canal: "E-mail",
     quem: "{r.q}",
     assunto: "{r.as}",
@@ -542,6 +605,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "banco-falso",
     nivel: 1,
+    gatilho: "medo",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "Banco Malone, número do verso do cartão",
+      atende: "Sua conta está normal. Não enviamos esse aviso.",
+      golpista: "Confirmado, é do banco. Entre no link para evitar o bloqueio.",
+    },
     canal: "E-mail",
     quem: "Banco Malone",
     assunto: "{t.as}",
@@ -609,6 +679,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "rh-falso",
     nivel: 2,
+    gatilho: "curiosidade",
+    vazou: "senha",
+    ligacao: {
+      agenda: "Célia Prado, sala do RH",
+      atende: "Eu não mandei nada. E jamais pediria sua senha.",
+      golpista: "É do RH, sim. O documento só abre com a senha.",
+    },
     canal: "E-mail",
     quem: "Recursos Humanos",
     assunto: "{t.as}",
@@ -669,6 +746,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "atualizacao-falsa",
     nivel: 2,
+    gatilho: "medo",
+    vazou: "computador",
+    ligacao: {
+      agenda: "TI, ramal 2200",
+      atende: "Não mandamos programa por e-mail. Apague, por favor.",
+      golpista: "É urgente. Instale agora, o antivírus se engana às vezes.",
+    },
     canal: "E-mail",
     quem: "Segurança da Informação",
     assunto: "{t.as}",
@@ -732,6 +816,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "compartilhamento-falso",
     nivel: 2,
+    gatilho: "confianca",
+    vazou: "senha",
+    ligacao: {
+      agenda: "{c.nome}, ramal interno",
+      atende: "Não compartilhei nada com você hoje. Que estranho.",
+      golpista: "Compartilhei, sim! Entra com seu e-mail que abre.",
+    },
     canal: "E-mail",
     quem: "Compartilhamento de arquivos",
     assunto: "{c.nome} compartilhou “{f}” com você",
@@ -781,6 +872,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "anexo-com-virus",
     nivel: 2,
+    gatilho: "curiosidade",
+    vazou: "computador",
+    ligacao: {
+      agenda: "Célia Prado, sala do RH",
+      atende: "Não conheço essa pessoa e não pedi nada disso.",
+      golpista: "O arquivo está certo. Se não abrir, siga a instrução do e-mail.",
+    },
     canal: "E-mail",
     quem: "{r}",
     assunto: "{t.as}",
@@ -842,6 +940,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "notificacao-oficial-falsa",
     nivel: 1,
+    gatilho: "medo",
+    vazou: "computador",
+    ligacao: {
+      agenda: "Jurídico, ramal interno",
+      atende: "Não há processo nenhum. Notificação de verdade traz número e nome.",
+      golpista: "O prazo está correndo. Baixe o documento.",
+    },
     canal: "E-mail",
     quem: "{r.q}",
     assunto: "{r.as}",
@@ -901,6 +1006,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "vale-presente",
     nivel: 2,
+    gatilho: "autoridade",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "{c.nome}, celular da agenda",
+      atende: "Vale-presente? Eu não pedi nada disso!",
+      golpista: "Sou eu, sim. Já comprou? Me manda os códigos.",
+    },
     canal: "E-mail",
     quem: "{c.nome}",
     assunto: "{as}",
@@ -955,6 +1067,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "roubo-de-dados",
     nivel: 2,
+    gatilho: "autoridade",
+    vazou: "dados",
+    ligacao: {
+      agenda: "Célia Prado, sala do RH",
+      atende: "Não estamos recadastrando ninguém. Não mande seus documentos.",
+      golpista: "É obrigatório, sim. Mande ainda hoje.",
+    },
     canal: "E-mail",
     quem: "Cadastro de Pessoal",
     assunto: "{t.as}",
@@ -1013,6 +1132,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "restituicao-falsa",
     nivel: 1,
+    gatilho: "ganho",
+    vazou: "dados",
+    ligacao: {
+      agenda: "Banco Malone, aplicativo do banco",
+      atende: "Não há nada a receber. Ninguém cobra para devolver dinheiro.",
+      golpista: "O valor está separado. Só falta a sua confirmação.",
+    },
     canal: "E-mail",
     quem: "{r.q}",
     assunto: "{r.as}",
@@ -1073,6 +1199,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "convite-falso",
     nivel: 3,
+    gatilho: "pressa",
+    vazou: "senha",
+    ligacao: {
+      agenda: "{c.nome}, celular da agenda",
+      atende: "Não marquei reunião nenhuma hoje.",
+      golpista: "Estamos todos esperando você. Entra logo!",
+    },
     canal: "E-mail",
     quem: "Convite de reunião",
     assunto: "{t}",
@@ -1120,6 +1253,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "assinatura-falsa",
     nivel: 3,
+    gatilho: "confianca",
+    vazou: "senha",
+    ligacao: {
+      agenda: "Célia Prado, sala do RH",
+      atende: "Não há nada para você assinar. Me encaminhe esse e-mail para a TI.",
+      golpista: "O documento é seu, sim. Assine antes do prazo.",
+    },
     canal: "E-mail",
     quem: "Firmapapiro",
     assunto: "{t.as}",
@@ -1167,6 +1307,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "falsa-central",
     nivel: 2,
+    gatilho: "medo",
+    vazou: "cartao",
+    ligacao: {
+      agenda: "Banco Malone, número do verso do cartão",
+      atende: "Não há compra nenhuma. Seu cartão está normal.",
+      golpista: "Central do banco, boa tarde. Para cancelar, preciso da sua senha.",
+    },
     canal: "SMS",
     estilo: "balao",
     quem: "“Banco Malone”",
@@ -1215,6 +1362,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "conhecido-invadido",
     nivel: 1,
+    gatilho: "curiosidade",
+    vazou: "senha",
+    ligacao: {
+      agenda: "{r}, outro número que você tem",
+      atende: "Não fui eu! Invadiram minha conta. Não clique em nada.",
+      golpista: "Sou eu, abre logo! Você vai rir muito.",
+    },
     canal: "Chat",
     estilo: "balao",
     quem: "{r}",
@@ -1269,6 +1423,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "agencia-de-viagem-falsa",
     nivel: 2,
+    gatilho: "pressa",
+    vazou: "cartao",
+    ligacao: {
+      agenda: "Viajumba, telefone do contrato",
+      atende: "Sua viagem está confirmada e paga. Não pedimos cartão.",
+      golpista: "A reserva cai em minutos. Confirme o cartão pelo link.",
+    },
     canal: "E-mail",
     quem: "Viajumba",
     assunto: "{t.as}",
@@ -1323,6 +1484,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "falso-gerente",
     nivel: 3,
+    gatilho: "medo",
+    vazou: "dinheiro",
+    ligacao: {
+      agenda: "Banco Malone, número do verso do cartão",
+      atende: "Não temos ligação aberta com você. Desligue a outra chamada!",
+      golpista: "Eu sou o banco! Se desligar, o dinheiro vai embora.",
+    },
     canal: "Ligação",
     estilo: "balao",
     quem: "“{p}, do Banco Malone”",
@@ -1379,6 +1547,13 @@ export const GOLPES: Golpe[] = [
   {
     id: "verificacao-falsa",
     nivel: 2,
+    gatilho: "confianca",
+    vazou: "computador",
+    ligacao: {
+      agenda: "TI, ramal 2200",
+      atende: "Nenhum site pede isso. Feche a página agora.",
+      golpista: "Atendimento virtual: siga os três passos para continuar.",
+    },
     canal: "Página da web",
     quem: "Página de verificação",
     assunto: "{as}",

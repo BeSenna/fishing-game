@@ -14,6 +14,13 @@ Cada história vira 20 mensagens, trocando as partes que variam. O arquivo depen
 {
   id: "link-falso",
   nivel: 1,
+  gatilho: "curiosidade",
+  vazou: "senha",
+  ligacao: {
+    agenda: "TI, ramal 2200",
+    atende: "Não mandamos isso. Não clique!",
+    golpista: "Sim, é nosso. Pode abrir.",
+  },
   canal: "E-mail",
   quem: "{p}",
   assunto: "{t.as}",
@@ -44,6 +51,9 @@ Cada história vira 20 mensagens, trocando as partes que variam. O arquivo depen
 
 - `id`: nome único, em minúsculas e com hífens. Não mude depois de publicar, porque o navegador dos jogadores guarda esse nome.
 - `nivel`: dificuldade, de 1 a 3. As mais difíceis tendem a cair no fim da semana.
+- `ligacao`: o que acontece quando o jogador confirma. `agenda` é o contato certo, `atende` é o que a pessoa de verdade responde, e `golpista` é o que responde quem mandou o golpe (só em golpes e pedidos arriscados).
+- `gatilho` (só em golpes e pedidos arriscados): o que a mensagem explora. Pode ser `pressa`, `medo`, `autoridade`, `curiosidade`, `ganho` ou `confianca`.
+- `vazou` (só em golpes e pedidos arriscados): o que o golpista consegue. Pode ser `senha`, `cartao`, `dados`, `computador` ou `dinheiro`, e define qual consequência volta depois.
 - `canal`: E-mail, SMS, Chat, Notificação, Ligação, Cartaz ou Página da web.
 - `estilo` (opcional): `"balao"` para conversas ou `"cartaz"`.
 - `situacao` (opcional): o que o jogador já sabe antes de ler.

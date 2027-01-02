@@ -12,18 +12,22 @@ Jogo de navegador que treina profissionais de escritório a reconhecer phishing.
 
 1. Toque nos trechos sublinhados para ver o que há por trás deles, como o destino de um link ou o nome completo de um anexo.
 2. Marque os trechos suspeitos.
-3. Decida: **confiar**, **confirmar** por um contato conhecido ou **denunciar**.
+3. Decida: **confiar**, **confirmar** ou **denunciar**.
+4. Se for confirmar, escolha com quem: o contato que você já tinha ou o que veio na mensagem. Se for golpe e você perguntar pelo contato da mensagem, quem responde é o golpista.
 
 São duas chances por dia. Quem confia em dois golpes no mesmo dia recomeça aquele dia.
 
-| Situação                        | Pontos                |
-| ------------------------------- | --------------------- |
-| Decisão certa                   | 100                   |
-| Decisão segura, mas não a ideal | 50 ou 60              |
-| Denunciar uma mensagem legítima | 20                    |
-| Confiar em um golpe             | 0, e perde uma chance |
-| Cada pista verdadeira marcada   | +25                   |
-| Cada trecho normal marcado      | -10                   |
+O que você entrega pode voltar. Quem cai em um golpe na segunda recebe outro na quarta, feito com a senha, o cartão ou os dados que vazaram. No fim da semana, o relatório mostra seu ponto fraco: pressa, medo, autoridade, curiosidade, dinheiro fácil ou confiança.
+
+| Situação                                                 | Pontos                |
+| -------------------------------------------------------- | --------------------- |
+| Decisão certa                                            | 100                   |
+| Decisão segura, mas não a ideal                          | 50 ou 60              |
+| Confirmar uma mensagem legítima pelo contato errado      | 30                    |
+| Denunciar uma mensagem legítima                          | 20                    |
+| Confiar em um golpe, ou confirmar com o próprio golpista | 0, e perde uma chance |
+| Cada pista verdadeira marcada                            | +25                   |
+| Cada trecho normal marcado                               | -10                   |
 
 ## Publicar no GitHub Pages
 
@@ -64,6 +68,7 @@ src/
   tipos.ts            formatos de dados do jogo
   config.ts           dias, chances e pontos
   partida.ts          estado e regras, sem contato com a tela
+  perfil.ts           descobre o ponto fraco do jogador
   sorteio.ts          escolha das mensagens de cada partida
   mensagens.ts        transforma histórias em mensagens
   armazenamento.ts    dados salvos no navegador
@@ -108,9 +113,12 @@ As histórias reproduzem técnicas documentadas entre 2016 e 2026. Os textos sã
 | "É você neste vídeo?"                                     | [Sophos](https://www.sophos.com/en-us/blog/is-it-you-in-the-video-dont-fall-for-this-messenger-scam)                                                                   |
 | Devolução para conta trocada                              | [Febraban, via Tecnoblog](https://tecnoblog.net/noticias/febraban-tome-cuidado-com-o-golpe-do-pix-errado/)                                                             |
 | Verificação falsa (ClickFix)                              | [Canaltech](https://canaltech.com.br/seguranca/clickfix-captchas-falsos-levam-usuarios-a-baixar-malware-de-acesso-remoto/)                                             |
+| Falsa recuperação de dinheiro                             | [Monitor do Mercado, caso Recupera Fácil](https://monitordomercado.com.br/noticias/133860-voce-caiu-no-golpe-da-recupera-facil-saiba-como-funciona/)                   |
 | Vírus enviado por contato conhecido                       | [Sophos, caso Sorvepotel, 2025](https://www.sophos.com/pt-br/blog/whatsapp-worm-targets-brazilian-banking-customers)                                                   |
 
 Novos golpes surgem o tempo todo. Vale revisar as histórias pelo menos uma vez por ano.
+
+As consequências ficam à parte, em `src/dados/consequencias.ts`. São cinco golpes, um para cada tipo de vazamento, e não entram no sorteio.
 
 ## Editar ou criar histórias
 
@@ -126,6 +134,25 @@ O conteúdo fica em `src/dados/`. O formato, com exemplo, está em [src/dados/LE
 - Fontes Gabarito e Atkinson Hyperlegible, incluídas no projeto sob a licença SIL Open Font License 1.1.
 
 Empresas, pessoas e endereços do jogo são fictícios. Qualquer semelhança é coincidência.
+
+## Projetos parecidos
+
+Há outros jogos sobre phishing, e vale conhecê-los:
+
+- [Caça ao Phishing](https://github.com/GabrielDlara22/caca-ao-phishing): caixa de entrada simulada, em português.
+- [Iscafina](https://github.com/deiabarbosa/iscafina): golpes brasileiros por e-mail, SMS e WhatsApp, em três níveis.
+- [Phishing Sim](https://github.com/ManoelVictorD/phishing-sim): treino por canal, com modo para empresas.
+- [Operação Phishing](https://github.com/matheusmathias365/gold-garden-turbo-light): quatro casos, em formato de minicurso.
+- [Inbox, Please](https://github.com/Haytes/InboxPlease) e [Inbox Checker](https://github.com/BarakaFidel/Inbox-Inspector): análise de e-mails inspirada em _Papers, Please_, em inglês.
+- [Phish Lake](https://github.com/ejan2018/phish-lake): pescaria em 3D em que os peixes trazem e-mails, em inglês.
+- [Anti-Phishing Phil](https://cups.cs.cmu.edu/antiphishing_phil/) (2007) e [What.Hack](https://dl.acm.org/doi/10.1145/3290605.3300338) (2019): jogos acadêmicos que abriram esse caminho.
+
+O que este propõe de diferente:
+
+- **Confirmar também pode dar errado.** O jogador escolhe o contato, e o golpista pode estar do outro lado.
+- **Os erros voltam.** O que vazou em um dia vira outro golpe dias depois.
+- **O relatório fala do jogador**, e não só dos golpes: mostra qual emoção mais o engana.
+- **As pistas são fisgadas.** Depois de cada decisão, linhas de pesca enganchadas no texto mostram o que era suspeito.
 
 ## Licença
 

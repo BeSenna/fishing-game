@@ -7,14 +7,16 @@ import "./estilos/folha.css";
 import { gravar, ler } from "./armazenamento";
 import { idValido } from "./mensagens";
 import { Partida } from "./partida";
+import { calcularPerfil, pontoFraco } from "./perfil";
 import { mostrarCapa, mostrarErroDoNome } from "./telas/capa";
+import { mostrarContatos, mostrarOpcoes } from "./telas/decisao";
 import { mostrarIncidente } from "./telas/incidente";
 import { desenharLinhas } from "./telas/linhas";
 import { atualizarLupa, mostrarMensagem } from "./telas/mensagem";
 import { mostrarRelatorio, textoDoResultado } from "./telas/relatorio";
 import { mostrarResultado } from "./telas/resultado";
 import { focar, tela } from "./telas/tela";
-import type { ProximoPasso, Resposta } from "./tipos";
+import type { Contato, ProximoPasso, Resposta } from "./tipos";
 import { escapar } from "./util";
 
 let partida: Partida | null = null;
@@ -36,10 +38,11 @@ function continuar(nome: string) {
 }
 
 function encerrar(atual: Partida) {
-  const recordeAnterior = ler().recordePct ?? 0;
+  const { recordePct: recordeAnterior = 0, pontoFraco: pontoFracoAnterior } = ler();
+  const perfil = calcularPerfil(atual);
   const porcentagem = Math.round((atual.pontos / atual.pontuacaoMaxima) * 100);
-  gravar({ jogo: null, recordePct: Math.max(porcentagem, recordeAnterior) });
-  mostrarRelatorio(atual, { porcentagem, recordeAnterior });
+  gravar({ jogo: null, recordePct: Math.max(porcentagem, recordeAnterior), pontoFraco: pontoFraco(perfil) });
+  mostrarRelatorio(atual, { porcentagem, recordeAnterior, perfil, pontoFracoAnterior });
 }
 
 const PROXIMA_TELA: Record<ProximoPasso, (atual: Partida) => void> = {
@@ -57,6 +60,12 @@ const ACOES: Record<string, (atual: Partida, botao: HTMLElement) => void | Promi
     atual.repetirDia();
     abrirDia(atual);
   },
+  confirmar(atual) {
+    atual.examinar(null);
+    atualizarLupa(atual);
+    mostrarContatos(atual);
+  },
+  voltar: mostrarOpcoes,
   marcar(atual) {
     atual.alternarMarca();
     atualizarLupa(atual);
@@ -81,12 +90,15 @@ tela.addEventListener("click", ({ target }) => {
   if (!partida || !(target instanceof Element)) return;
   const botao = target.closest<HTMLElement>("[data-acao]");
   const decisao = target.closest<HTMLElement>("[data-decisao]");
+  const contato = target.closest<HTMLElement>("[data-contato]");
   const trecho = target.closest<HTMLElement>(".trecho");
 
   if (botao) {
     void ACOES[botao.dataset.acao ?? ""]?.(partida, botao);
   } else if (decisao) {
     mostrarResultado(partida, partida.decidir(decisao.dataset.decisao as Resposta));
+  } else if (contato) {
+    mostrarResultado(partida, partida.decidir("confirmar", contato.dataset.contato as Contato));
   } else if (trecho && !partida.decidida) {
     partida.examinar(trecho.dataset.id ?? null);
     atualizarLupa(partida);

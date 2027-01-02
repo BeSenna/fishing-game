@@ -1,13 +1,30 @@
 /* Estado e regras de uma partida. Não conhece a tela nem o armazenamento. */
 
 import { CHANCES_POR_DIA, DIAS, PONTOS } from "./config";
-import { idsDasPistas, idValido, montarMensagem } from "./mensagens";
-import type { Avaliacao, Decisao, JogoSalvo, Mensagem, ProximoPasso, Resposta, Resultado, Semana } from "./tipos";
-import { sortearDiaNovo, sortearSemana } from "./sorteio";
+import { idsDasPistas, idValido, montarMensagem, type Origem } from "./mensagens";
+import { agendarConsequencia, sortearDiaNovo, sortearSemana } from "./sorteio";
+import type {
+  Avaliacao,
+  Contato,
+  Decisao,
+  JogoSalvo,
+  Lugar,
+  Mensagem,
+  ProximoPasso,
+  Resposta,
+  Resultado,
+  Semana,
+} from "./tipos";
 
 /* Avalia a escolha do jogador.
    nota: "bom" (ideal), "meio" (segura, mas não a ideal) ou "ruim". */
-export function avaliar(certa: Resposta, escolha: Resposta): Avaliacao {
+export function avaliar(certa: Resposta, escolha: Resposta, contato: Contato = "agenda"): Avaliacao {
+  if (escolha === "confirmar" && contato === "mensagem") {
+    // quem responde pela própria mensagem é quem a enviou: se for golpe, o golpista confirma tudo
+    return certa === "confiar"
+      ? { nota: "meio", base: PONTOS.confirmouPeloContatoErrado, mordeu: false }
+      : { nota: "ruim", base: 0, mordeu: true };
+  }
   if (escolha === certa) return { nota: "bom", base: PONTOS.certa, mordeu: false };
   if (escolha === "confiar") return { nota: "ruim", base: 0, mordeu: true };
   if (certa === "confiar") {
@@ -57,7 +74,14 @@ export class Partida {
   static podeContinuar(salva: Partial<JogoSalvo> | null | undefined): salva is JogoSalvo {
     const dia = salva?.dia ?? 0;
     const mensagens = salva?.rodada?.flat() ?? [];
-    return dia > 0 && dia < DIAS.length && mensagens.length > 0 && mensagens.every(({ id }) => idValido(id));
+    const historicoValido = salva?.historico?.every(({ achadas }) => typeof achadas === "number") ?? false;
+    return (
+      dia > 0 &&
+      dia < DIAS.length &&
+      historicoValido &&
+      mensagens.length > 0 &&
+      mensagens.every(({ id }) => idValido(id))
+    );
   }
 
   /* O que precisa ser salvo para continuar do começo do dia. */
@@ -91,7 +115,7 @@ export class Partida {
       .reduce((total, m) => total + PONTOS.certa + PONTOS.pistaMarcada * idsDasPistas(m).length, 0);
   }
 
-  mensagemDe({ dia, posicao }: Decisao): Mensagem {
+  mensagemDe({ dia, posicao }: Lugar): Mensagem {
     return this.semana[dia][posicao];
   }
 
@@ -104,9 +128,9 @@ export class Partida {
     if (!this.marcas.delete(this.trechoAberto)) this.marcas.add(this.trechoAberto);
   }
 
-  decidir(escolha: Resposta): Resultado {
+  decidir(escolha: Resposta, contato: Contato = "agenda"): Resultado {
     const { mensagem, marcas } = this;
-    const avaliacao = avaliar(mensagem.certa, escolha);
+    const avaliacao = avaliar(mensagem.certa, escolha, contato);
     const pistas = idsDasPistas(mensagem);
     const achadas = pistas.filter((id) => marcas.has(id));
     const erradas = [...marcas].filter((id) => !pistas.includes(id));
@@ -121,8 +145,22 @@ export class Partida {
     this.trechoAberto = null;
     this.pontos += ganho;
     if (avaliacao.mordeu) this.chances--;
-    this.historico.push({ nota: avaliacao.nota, mordeu: avaliacao.mordeu, dia: this.dia, posicao: this.posicao });
-    return { ...avaliacao, escolha, ganho, pistas, achadas, erradas };
+    this.historico.push({
+      nota: avaliacao.nota,
+      mordeu: avaliacao.mordeu,
+      achadas: achadas.length,
+      dia: this.dia,
+      posicao: this.posicao,
+    });
+    return {
+      ...avaliacao,
+      escolha,
+      contato: escolha === "confirmar" ? contato : undefined,
+      ganho,
+      pistas,
+      achadas,
+      erradas,
+    };
   }
 
   /* Passa adiante e diz o que vem: "incidente", "mensagem", "dia" ou "fim". */
@@ -134,6 +172,7 @@ export class Partida {
       return "mensagem";
     }
     if (this.ultimaDaSemana) return "fim";
+    this.#agendarConsequencias();
     this.dia++;
     this.#comecarDia();
     return "dia";
@@ -149,7 +188,25 @@ export class Partida {
   }
 
   #montarSemana() {
-    this.semana = this.rodada.map((dia) => dia.map(montarMensagem));
+    this.semana = this.rodada.map((dia) =>
+      dia.map((sorteada) => montarMensagem(sorteada, sorteada.causa && this.#origem(sorteada.causa))),
+    );
+  }
+
+  /* Uma causa pode ser, ela mesma, uma consequência. */
+  #origem(causa: Lugar): Origem {
+    const sorteada = this.rodada[causa.dia][causa.posicao];
+    const { assunto } = montarMensagem(sorteada, sorteada.causa && this.#origem(sorteada.causa));
+    return { dia: DIAS[causa.dia].toLowerCase(), assunto };
+  }
+
+  /* Só no fim do dia: se o jogador repetir o dia, o que vazou nele não conta. */
+  #agendarConsequencias() {
+    for (const { mordeu, dia, posicao } of this.decisoesDoDia) {
+      const { vazou } = this.mensagemDe({ dia, posicao });
+      if (mordeu && vazou) agendarConsequencia(this.rodada, { dia, posicao }, vazou);
+    }
+    this.#montarSemana();
   }
 
   #comecarDia() {

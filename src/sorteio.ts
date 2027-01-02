@@ -3,10 +3,11 @@
    "vistos" é a lista de ids já mostrados, do mais antigo ao mais recente.
    As funções deste arquivo acrescentam a ela o que sorteiam. */
 
-import { DIAS, MENSAGENS_POR_DIA, TOTAL_MENSAGENS } from "./config";
+import { DIAS, DIAS_ATE_A_CONSEQUENCIA, MENSAGENS_POR_DIA, TOTAL_MENSAGENS } from "./config";
+import { CONSEQUENCIAS } from "./dados/consequencias";
 import { HISTORIAS } from "./dados/historias";
 import { historiaDe, idsDaHistoria } from "./mensagens";
-import type { Historia, MensagemSorteada, Resposta, Semana } from "./tipos";
+import type { Historia, Lugar, MensagemSorteada, Resposta, Semana, Vazamento } from "./tipos";
 import { embaralhar, inteiroAleatorio, sortearItem } from "./util";
 
 const PRIMEIRA_HORA = [8, 11, 15];
@@ -90,8 +91,27 @@ export function sortearSemana(vistos: string[]): Semana {
 }
 
 /* Sorteia outro dia com os mesmos tipos de mensagem, sem repetir histórias da semana. */
-export function sortearDiaNovo(semana: Semana, dia: number, vistos: string[]) {
+export function sortearDiaNovo(semana: Semana, dia: number, vistos: string[]): MensagemSorteada[] {
   const historiasNaPartida = new Set(semana.flat().map(({ id }) => historiaDe(id)));
-  const ids = semana[dia].map(({ id }) => sortearMensagem(historiaDe(id).certa, vistos, historiasNaPartida));
-  return comHorario(embaralhar(ids));
+  const consequencias = semana[dia].filter(({ causa }) => causa);
+  const ids = semana[dia]
+    .filter(({ causa }) => !causa)
+    .map(({ id }) => sortearMensagem(historiaDe(id).certa, vistos, historiasNaPartida));
+  // o que vazou continua vazado: a consequência volta, com outros detalhes
+  const novas = [
+    ...ids.map((id) => ({ id })),
+    ...consequencias.map(({ id, causa }) => ({ id: sortearItem(idsDaHistoria(historiaDe(id))), causa })),
+  ];
+  return embaralhar(novas).map((mensagem, posicao) => ({ ...mensagem, hora: sortearHorario(posicao) }));
+}
+
+/* Faz o que vazou em "causa" voltar como outro golpe, no lugar de uma mensagem de um dia seguinte.
+   Não faz nada se a semana acabar antes. */
+export function agendarConsequencia(semana: Semana, causa: Lugar, vazamento: Vazamento) {
+  const dia = Math.min(causa.dia + DIAS_ATE_A_CONSEQUENCIA, DIAS.length - 1);
+  if (dia <= causa.dia) return;
+  const livres = semana[dia].flatMap((mensagem, posicao) => (mensagem.causa ? [] : [posicao]));
+  const posicao = sortearItem(livres);
+  const id = sortearItem(idsDaHistoria(CONSEQUENCIAS[vazamento]));
+  semana[dia][posicao] = { id, hora: semana[dia][posicao].hora, causa };
 }

@@ -8,6 +8,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "aviso-do-rh",
     nivel: 1,
+    ligacao: { agenda: "Célia Prado, sala do RH", atende: "Fui eu, sim. Está tudo na intranet." },
     canal: "E-mail",
     quem: "Célia Prado, RH",
     assunto: "{t.as}",
@@ -56,6 +57,10 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "aviso-do-banco",
     nivel: 1,
+    ligacao: {
+      agenda: "Banco Malone, número do verso do cartão",
+      atende: "O aviso é nosso. Pode consultar no aplicativo.",
+    },
     canal: "E-mail",
     quem: "Banco Malone",
     assunto: "{t.as}",
@@ -95,6 +100,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "colega-projeto",
     nivel: 1,
+    ligacao: { agenda: "{c.nome}, ramal interno", atende: "Fui eu, sim! Combinamos ontem, lembra?" },
     canal: "Chat",
     estilo: "balao",
     quem: "{c.nome}, {c.setor}",
@@ -129,6 +135,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "troca-de-senha",
     nivel: 3,
+    ligacao: { agenda: "TI, ramal 2200", atende: "É nosso, sim. Digite o endereço do portal e troque com calma." },
     canal: "E-mail",
     quem: "Suporte de TI",
     assunto: "{as}",
@@ -168,6 +175,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "assinatura-esperada",
     nivel: 3,
+    ligacao: { agenda: "Célia Prado, sala do RH", atende: "É o documento de que falei. Pode assinar." },
     canal: "E-mail",
     quem: "Firmapapiro",
     assunto: "Célia Prado enviou um documento para você assinar",
@@ -203,6 +211,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "aviso-da-ti",
     nivel: 1,
+    ligacao: { agenda: "TI, ramal 2200", atende: "Aviso nosso, sim. Você não precisa fazer mais nada." },
     canal: "E-mail",
     quem: "Suporte de TI",
     assunto: "{t.as}",
@@ -240,6 +249,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "convite-de-colega",
     nivel: 1,
+    ligacao: { agenda: "{c.nome}, ramal interno", atende: "Marquei, sim. Conto com você!" },
     canal: "E-mail",
     quem: "{c.nome}, {c.setor}",
     assunto: "{t.as}",
@@ -286,6 +296,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "entrega-esperada",
     nivel: 2,
+    ligacao: { agenda: "Vaivém Cargas, telefone do contrato", atende: "Está a caminho, sim. Não há nada a pagar." },
     canal: "SMS",
     estilo: "balao",
     quem: "Vaivém Cargas",
@@ -318,6 +329,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "acesso-iniciado-por-voce",
     nivel: 2,
+    ligacao: { agenda: "TI, ramal 2200", atende: "Foi você que acabou de entrar? Então pode aprovar." },
     canal: "Notificação",
     quem: "Aplicativo de acesso",
     assunto: "Aprovar entrada na sua conta?",
@@ -344,6 +356,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "retorno-da-ti",
     nivel: 2,
+    ligacao: { agenda: "TI, ramal 2200", atende: "{p} é daqui, sim, e está com o seu chamado." },
     canal: "Ligação",
     estilo: "balao",
     quem: "{p}, da TI",
@@ -376,6 +389,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "cartaz-do-rh",
     nivel: 2,
+    ligacao: { agenda: "Célia Prado, sala do RH", atende: "O cartaz é meu. Você me viu colar!" },
     canal: "Cartaz",
     estilo: "cartaz",
     quem: "Cartaz {l}",
@@ -408,6 +422,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "viagem-confirmada",
     nivel: 2,
+    ligacao: { agenda: "Viajumba, telefone do contrato", atende: "Reserva {k} confirmada e paga. Boa viagem!" },
     canal: "E-mail",
     quem: "Viajumba",
     assunto: "{as} {t.c}",
@@ -442,6 +457,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "plano-de-saude",
     nivel: 2,
+    ligacao: { agenda: "Bemtevejo, telefone da carteirinha", atende: "O aviso é nosso. Está tudo no aplicativo." },
     canal: "E-mail",
     quem: "Bemtevejo, plano de saúde",
     assunto: "{t.as}",
@@ -475,6 +491,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "pesquisa-de-clima",
     nivel: 3,
+    ligacao: { agenda: "Célia Prado, sala do RH", atende: "É a nossa pesquisa, sim. Responda quando puder." },
     canal: "E-mail",
     quem: "Célia Prado, RH",
     assunto: "{as}",
@@ -503,6 +520,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "fatura-de-rotina",
     nivel: 3,
+    ligacao: { agenda: "{c.nome}, número do cadastro", atende: "Está certo, sim. Mesma conta e mesmo valor." },
     canal: "E-mail",
     quem: "{c.emp}",
     assunto: "{as}",
@@ -532,6 +550,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "documentos-no-portal",
     nivel: 2,
+    ligacao: { agenda: "Célia Prado, sala do RH", atende: "Fui eu, sim. Está no portal." },
     canal: "E-mail",
     quem: "Célia Prado, RH",
     assunto: "{t.as}",
@@ -565,6 +584,7 @@ export const LEGITIMAS: MensagemLegitima[] = [
   {
     id: "relatorio-de-rotina",
     nivel: 2,
+    ligacao: { agenda: "{c.nome}, celular da agenda", atende: "Pedi, sim. O de todo mês. Sem pressa!" },
     canal: "E-mail",
     quem: "{c.nome}, {c.cargo}",
     assunto: "{t.as}",

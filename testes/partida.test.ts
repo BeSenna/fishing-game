@@ -1,7 +1,9 @@
 import { assert, test } from "vitest";
 import { CHANCES_POR_DIA, MENSAGENS_POR_DIA, PONTOS } from "../src/config";
+import { CONSEQUENCIAS } from "../src/dados/consequencias";
 import { idsDasPistas } from "../src/mensagens";
 import { avaliar, Partida } from "../src/partida";
+import { calcularPerfil, pontoFraco } from "../src/perfil";
 import type { Nota, Resposta } from "../src/tipos";
 import { semanaFixa } from "./semana-fixa";
 
@@ -108,4 +110,99 @@ test("partidas salvas em formato antigo são recusadas", () => {
     Partida.podeContinuar({ dia: 2, rodada: [[{ id: 42 as unknown as string, hora: "9h00" }]] }),
     false,
   );
+});
+
+test("confirmar pelo contato da mensagem é cair no golpe", () => {
+  assert.isTrue(avaliar("denunciar", "confirmar", "mensagem").mordeu);
+  assert.isTrue(avaliar("confirmar", "confirmar", "mensagem").mordeu);
+
+  const legitima = avaliar("confiar", "confirmar", "mensagem");
+  assert.isFalse(legitima.mordeu);
+  assert.strictEqual(legitima.base, PONTOS.confirmouPeloContatoErrado);
+});
+
+/* Joga até o fim do dia, caindo só nas posições indicadas. */
+function jogarDia(partida: Partida, mordidas: number[] = []) {
+  for (let posicao = 0; posicao < MENSAGENS_POR_DIA; posicao++) {
+    partida.decidir(mordidas.includes(posicao) ? "confiar" : partida.mensagem.certa);
+    partida.avancar();
+  }
+}
+
+const consequencias = (partida: Partida) =>
+  partida.rodada.flatMap((mensagens, dia) => mensagens.flatMap(({ causa }) => (causa ? [{ dia, causa }] : [])));
+
+test("o que vazou volta dois dias depois, citando o golpe de origem", () => {
+  const partida = partidaFixa();
+  const { assunto } = partida.mensagem;
+  jogarDia(partida, [0]);
+
+  assert.deepEqual(consequencias(partida), [{ dia: 2, causa: { dia: 0, posicao: 0 } }]);
+  const volta = partida.semana[2].find((mensagem) => mensagem.volta);
+  assert.include(volta?.volta, "segunda");
+  assert.include(volta?.volta, assunto);
+  assert.strictEqual(volta?.id.split(":")[0], CONSEQUENCIAS.senha.id);
+});
+
+test("quem não cai não recebe consequências", () => {
+  const partida = partidaFixa();
+  for (let dia = 0; dia < 5; dia++) jogarDia(partida);
+  assert.isEmpty(consequencias(partida));
+});
+
+test("as consequências de dias vizinhos cabem na mesma sexta, e a de sexta não entra", () => {
+  const partida = partidaFixa();
+  jogarDia(partida);
+  jogarDia(partida);
+  jogarDia(partida, [0]);
+  jogarDia(partida, [0]);
+  assert.deepEqual(
+    consequencias(partida)
+      .map(({ dia, causa }) => [dia, causa.dia])
+      .sort(),
+    [
+      [4, 2],
+      [4, 3],
+    ],
+  );
+  jogarDia(partida, [partida.semana[4].findIndex(({ certa }) => certa !== "confiar")]);
+  assert.lengthOf(consequencias(partida), 2);
+});
+
+test("repetir um dia desfaz o que vazou nele, mas mantém o que já tinha vazado", () => {
+  const partida = partidaFixa();
+  jogarDia(partida, [0]);
+  jogarDia(partida);
+  for (let i = 0; partida.chances > 0 && i < MENSAGENS_POR_DIA; i++) {
+    partida.decidir("confiar");
+    if (partida.chances > 0) partida.avancar();
+  }
+  partida.repetirDia();
+  assert.deepEqual(consequencias(partida), [{ dia: 2, causa: { dia: 0, posicao: 0 } }]);
+  assert.lengthOf(partida.mensagensDoDia, MENSAGENS_POR_DIA);
+});
+
+test("uma partida salva mantém as consequências", () => {
+  const partida = partidaFixa();
+  jogarDia(partida, [0]);
+  const salva = JSON.parse(JSON.stringify(partida.resumoParaSalvar));
+  assert.ok(Partida.podeContinuar(salva));
+  assert.deepEqual(new Partida({ ...salva, nome: "Marina", vistos: [] }).semana, partida.semana);
+});
+
+test("o ponto fraco é o gatilho que mais enganou", () => {
+  const partida = partidaFixa();
+  jogarDia(partida, [1]); // prêmio falso
+  const perfil = calcularPerfil(partida);
+  assert.strictEqual(pontoFraco(perfil), "ganho");
+  assert.deepInclude(perfil[0], { gatilho: "ganho", golpes: 1, mordidas: 1, risco: 1 });
+});
+
+test("quem reconhece tudo não tem ponto fraco", () => {
+  const partida = partidaFixa();
+  do {
+    for (const id of idsDasPistas(partida.mensagem)) marcar(partida, id);
+    partida.decidir(partida.mensagem.certa);
+  } while (partida.avancar() !== "fim");
+  assert.isNull(pontoFraco(calcularPerfil(partida)));
 });

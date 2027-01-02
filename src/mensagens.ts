@@ -4,11 +4,14 @@
    O mesmo id sempre gera a mesma mensagem. */
 
 import { VARIACOES_POR_HISTORIA } from "./config";
+import { CONSEQUENCIAS } from "./dados/consequencias";
 import { HISTORIAS } from "./dados/historias";
 import type { Historia, Mensagem, MensagemSorteada, Valor } from "./tipos";
 import { maiorDivisorComum } from "./util";
 
-const historiaPorId = new Map(HISTORIAS.map((historia) => [historia.id, historia]));
+const historiaPorId = new Map<string, Historia>(
+  [...HISTORIAS, ...Object.values(CONSEQUENCIAS)].map((historia) => [historia.id, historia]),
+);
 
 const buscarHistoria = (idMensagem: string) => historiaPorId.get(idMensagem.slice(0, idMensagem.lastIndexOf(":")));
 
@@ -65,11 +68,19 @@ function preencher<T>(modelo: T, valores: Record<string, Valor>): T {
   return modelo;
 }
 
-export function montarMensagem({ id, hora }: MensagemSorteada): Mensagem {
+/* Para as consequências, "origem" descreve o golpe que deu certo antes. */
+export interface Origem extends Record<string, string> {
+  dia: string;
+  assunto: string;
+}
+
+export function montarMensagem({ id, hora }: MensagemSorteada, origem?: Origem): Mensagem {
   const historia = historiaDe(id);
   const numero = Number(id.slice(id.lastIndexOf(":") + 1));
   const { variacoes, ...modelo } = historia;
-  return { ...preencher(modelo, escolherValores(historia, numero)), id, hora };
+  const valores = escolherValores(historia, numero);
+  if (origem) valores.origem = origem;
+  return { ...preencher(modelo, valores), id, hora };
 }
 
 export const idsDasPistas = ({ trechos }: Mensagem) => Object.keys(trechos).filter((id) => trechos[id]?.pista);

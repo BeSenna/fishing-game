@@ -3,6 +3,7 @@ import type { Partida } from "../partida";
 import type { Mensagem } from "../tipos";
 import { escapar } from "../util";
 import { barra, fila, textoDaMensagem } from "./componentes";
+import { opcoes } from "./decisao";
 import { buscar, buscarTodos, trocarTela } from "./tela";
 
 function cartao(mensagem: Mensagem, nome: string) {
@@ -18,22 +19,15 @@ function cartao(mensagem: Mensagem, nome: string) {
     </article>`;
 }
 
-function painelDeDecisao(mensagem: Mensagem, mostrarCombinados: boolean) {
-  return `
-    <aside class="painel">
-      <div class="lupa" aria-live="polite"></div>
-      <h2>O que você faz?</h2>
-      <div class="opcoes">
-        <button data-decisao="confiar"><b>Confiar</b>${mensagem.confiar}</button>
-        <button data-decisao="confirmar"><b>Confirmar</b>Falar com a pessoa por um contato que você já tinha</button>
-        <button data-decisao="denunciar"><b>Denunciar</b>Não interagir e avisar a TI</button>
-      </div>
-      <details ${mostrarCombinados ? "open" : ""}>
-        <summary>Combinados da empresa</summary>
-        <ul>${COMBINADOS.map((item) => `<li>${item}</li>`).join("")}</ul>
-      </details>
-    </aside>`;
-}
+const painelDeDecisao = (partida: Partida, mostrarCombinados: boolean) => `
+  <aside class="painel">
+    <div class="lupa" aria-live="polite"></div>
+    <div class="decisao">${opcoes(partida)}</div>
+    <details ${mostrarCombinados ? "open" : ""}>
+      <summary>Combinados da empresa</summary>
+      <ul>${COMBINADOS.map((item) => `<li>${item}</li>`).join("")}</ul>
+    </details>
+  </aside>`;
 
 export function mostrarMensagem(partida: Partida) {
   const { mensagem, nome } = partida;
@@ -45,7 +39,7 @@ export function mostrarMensagem(partida: Partida) {
     <div class="mesa">
       ${fila(partida)}
       <section aria-label="Mensagem">${situacao}${cartao(mensagem, nome)}</section>
-      ${painelDeDecisao(mensagem, primeira)}
+      ${painelDeDecisao(partida, primeira)}
     </div>`,
     { foco: ".msg" },
   );

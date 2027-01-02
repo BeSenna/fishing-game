@@ -407,3 +407,22 @@ details li + li {
     padding-bottom: 16rem;
   }
 }
+
+.decisao .simples {
+  margin-top: 0.4rem;
+}
+.conversa {
+  background: var(--papel);
+  border-radius: 4px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.9rem;
+}
+.conversa p + p {
+  margin-top: 0.5rem;
+}
+.volta {
+  background: var(--colete);
+  border-radius: 4px;
+  padding: 0.7rem 1rem;
+  margin-top: 0.9rem;
+}
