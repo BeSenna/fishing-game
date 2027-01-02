@@ -48,6 +48,13 @@ async function mensagensDoDia(page: Page): Promise<Mensagem[]> {
 const decidir = (page: Page, escolha: string) => page.locator(`[data-decisao="${escolha}"]`).click();
 const avancar = (page: Page) => page.locator('[data-acao="avancar"]').click();
 
+test("a capa avisa que tudo é fictício", async ({ page }) => {
+  await page.goto("./");
+  await expect(
+    page.getByText("Todos os nomes, empresas, endereços e e-mails das mensagens são fictícios."),
+  ).toBeVisible();
+});
+
 test("não começa sem nome", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Começar a segunda-feira" }).click();

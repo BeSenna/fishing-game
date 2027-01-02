@@ -48,6 +48,8 @@ export function mostrarCapa({ nome = "", jogo, recordePct }: DadosSalvos) {
           <div class="acoes">${botoes(jogo)}</div>
         </form>
         <p class="recorde">${rodape}</p>
+        <p class="ficticio">Todos os nomes, empresas, endereços e e-mails das mensagens são fictícios. Qualquer
+          semelhança com pessoas ou organizações reais é coincidência.</p>
       </div></div>
       ${ANZOL}
     </div>`);

@@ -77,6 +77,12 @@
   color: var(--agua);
   font-size: 1rem !important;
 }
+.capa-agua .ficticio {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--meio);
+  font-size: 1rem;
+}
 .anzol-capa {
   position: absolute;
   top: 0;
