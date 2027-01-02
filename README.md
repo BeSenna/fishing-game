@@ -15,6 +15,8 @@ Jogo de navegador que treina profissionais de escritório a reconhecer phishing.
 3. Decida: **confiar**, **confirmar** ou **denunciar**.
 4. Se for confirmar, escolha com quem: o contato que você já tinha ou o que veio na mensagem. Se for golpe e você perguntar pelo contato da mensagem, quem responde é o golpista.
 
+Para sair no meio, clique em "Não morda a isca", no alto da tela. Enquanto a página estiver aberta, a partida continua da mesma mensagem; se você fechar ou recarregar, ela volta ao começo do dia.
+
 São duas chances por dia. Quem confia em dois golpes no mesmo dia recomeça aquele dia.
 
 O que você entrega pode voltar. Quem cai em um golpe na segunda recebe outro na quarta, feito com a senha, o cartão ou os dados que vazaram. No fim da semana, o relatório mostra seu ponto fraco: pressa, medo, autoridade, curiosidade, dinheiro fácil ou confiança.

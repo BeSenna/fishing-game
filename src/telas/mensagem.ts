@@ -2,27 +2,42 @@ import { COMBINADOS } from "../dados/empresa";
 import type { Partida } from "../partida";
 import type { Mensagem } from "../tipos";
 import { escapar } from "../util";
-import { barra, fila, textoDaMensagem } from "./componentes";
+import { avatar, barra, fila, textoDaMensagem } from "./componentes";
 import { opcoes } from "./decisao";
 import { buscar, buscarTodos, trocarTela } from "./tela";
 
+/* Em e-mails, "de" traz o nome e o endereço; nos outros canais, só a origem. */
+function remetente(mensagem: Mensagem, nome: string) {
+  const inicioDoTrecho = mensagem.de.indexOf("[[");
+  const quem = mensagem.de.slice(0, inicioDoTrecho).trim() || mensagem.quem;
+  const origem = textoDaMensagem(mensagem.de.slice(inicioDoTrecho), mensagem, nome);
+  const ehEmail = mensagem.canal === "E-mail";
+  return `
+    <div class="remetente">
+      ${avatar(quem)}
+      <div>
+        <p><span class="hora">${mensagem.hora}</span><b>${escapar(quem)}</b> ${ehEmail ? origem : ""}</p>
+        <p class="destino">${ehEmail ? `para ${escapar(nome)}` : origem}</p>
+      </div>
+    </div>`;
+}
+
 function cartao(mensagem: Mensagem, nome: string) {
   const texto = (t: string) => textoDaMensagem(t, mensagem, nome);
+  const canal = mensagem.canal === "E-mail" ? "" : ` <span class="canal">${mensagem.canal}</span>`;
   return `
     <article class="msg ${mensagem.estilo ?? ""}" tabindex="-1">
       <div class="msg-cabeca">
-        <div class="canal"><span>${mensagem.canal}</span><span>${mensagem.hora}</span></div>
-        <h2>${escapar(mensagem.assunto)}</h2>
-        <p>${texto(mensagem.de)}</p>
+        <h2>${escapar(mensagem.assunto)}${canal}</h2>
+        ${remetente(mensagem, nome)}
       </div>
       <div class="msg-corpo">${mensagem.corpo.map((paragrafo) => `<p>${texto(paragrafo)}</p>`).join("")}</div>
     </article>`;
 }
 
-const painelDeDecisao = (partida: Partida, mostrarCombinados: boolean) => `
+const painel = (mostrarCombinados: boolean) => `
   <aside class="painel">
     <div class="lupa" aria-live="polite"></div>
-    <div class="decisao">${opcoes(partida)}</div>
     <details ${mostrarCombinados ? "open" : ""}>
       <summary>Combinados da empresa</summary>
       <ul>${COMBINADOS.map((item) => `<li>${item}</li>`).join("")}</ul>
@@ -38,8 +53,11 @@ export function mostrarMensagem(partida: Partida) {
     `${barra(partida)}
     <div class="mesa">
       ${fila(partida)}
-      <section aria-label="Mensagem">${situacao}${cartao(mensagem, nome)}</section>
-      ${painelDeDecisao(partida, primeira)}
+      <section class="leitura" aria-label="Mensagem">
+        <p class="pasta">Caixa de entrada, ${partida.posicao + 1} de ${partida.mensagensDoDia.length} de hoje</p>
+        ${situacao}${cartao(mensagem, nome)}</section>
+      ${painel(primeira && !matchMedia("(max-width: 52rem)").matches)}
+      <div class="decisao">${opcoes(partida)}</div>
     </div>`,
     { foco: ".msg" },
   );

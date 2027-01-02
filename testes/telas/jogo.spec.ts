@@ -198,3 +198,26 @@ test("abre mesmo com os dados salvos corrompidos", async ({ page }) => {
   await page.reload();
   await expect(page.getByRole("button", { name: "Começar a segunda-feira" })).toBeVisible();
 });
+
+test("a marca do cabeçalho volta ao início, e a partida continua da mesma mensagem", async ({ page }) => {
+  await comecar(page, "Marina");
+  await decidir(page, "denunciar");
+  await page.locator('[data-acao="avancar"]').click();
+  const assunto = await page.locator(".msg h2").innerText();
+  const placar = await page.locator(".placar").innerText();
+
+  await page.getByRole("button", { name: "Não morda a isca" }).click();
+  await page.getByLabel("Qual é o seu nome?").fill("Clara");
+  await page.getByRole("button", { name: "Continuar de segunda" }).click();
+
+  await expect(page.locator(".msg h2")).toHaveText(assunto);
+  expect((await page.locator(".placar").innerText()).replace(/\w$/, "")).toBe(placar.replace(/\w$/, ""));
+});
+
+test("sair depois de decidir não deixa decidir de novo", async ({ page }) => {
+  await continuarNaTerca(page);
+  await decidir(page, "denunciar");
+  await page.getByRole("button", { name: "Não morda a isca" }).click();
+  await page.getByRole("button", { name: "Continuar de terça" }).click();
+  await expect(page.locator(".pasta")).toContainText("2 de 3");
+});

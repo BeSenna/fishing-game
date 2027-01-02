@@ -31,7 +31,12 @@ function abrirDia(atual: Partida) {
 
 const comecar = (nome: string) => abrirDia(new Partida({ nome, vistos: mensagensVistas() }));
 
+/* Quem voltou ao início pelo cabeçalho retoma da mesma mensagem; quem reabriu o jogo, do começo do dia. */
 function continuar(nome: string) {
+  if (partida) {
+    partida.nome = nome;
+    return PROXIMA_TELA[partida.decidida ? partida.avancar() : "mensagem"](partida);
+  }
   const { jogo } = ler();
   if (!jogo) return comecar(nome);
   abrirDia(new Partida({ ...jogo, nome, vistos: mensagensVistas() }));
@@ -54,6 +59,7 @@ const PROXIMA_TELA: Record<ProximoPasso, (atual: Partida) => void> = {
 
 /* Cada botão com data-acao="x" chama ACOES.x. */
 const ACOES: Record<string, (atual: Partida, botao: HTMLElement) => void | Promise<void>> = {
+  inicio: (atual) => mostrarCapa(ler(), atual.dia),
   novo: (atual) => comecar(atual.nome),
   avancar: (atual) => PROXIMA_TELA[atual.avancar()](atual),
   repetir(atual) {

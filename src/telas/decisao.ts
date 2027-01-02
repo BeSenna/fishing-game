@@ -18,12 +18,21 @@ const CONTATO_DA_MENSAGEM: Record<Canal, string> = {
 
 export const contatoDaMensagem = ({ canal }: Mensagem) => CONTATO_DA_MENSAGEM[canal];
 
+const icone = (desenho: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${desenho}"/></svg>`;
+const ICONES = {
+  confiar: icone("M4 12.5l5.5 5.5L20 7"),
+  confirmar: icone(
+    "M6 3h3.5l1.5 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 1.5V18a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z",
+  ),
+  denunciar: icone("M5 21V4h13l-3 4.5 3 4.5H5"),
+};
+
 export const opcoes = ({ mensagem }: Partida) => `
   <h2 tabindex="-1">O que você faz?</h2>
   <div class="opcoes">
-    <button data-decisao="confiar"><b>Confiar</b>${mensagem.confiar}</button>
-    <button data-acao="confirmar"><b>Confirmar</b>Perguntar se é verdade antes de agir</button>
-    <button data-decisao="denunciar"><b>Denunciar</b>Não interagir e avisar a TI</button>
+    <button data-decisao="confiar">${ICONES.confiar}<span><b>Confiar</b>${mensagem.confiar}</span></button>
+    <button data-acao="confirmar">${ICONES.confirmar}<span><b>Confirmar</b>Perguntar se é verdade antes de agir</span></button>
+    <button data-decisao="denunciar">${ICONES.denunciar}<span><b>Denunciar</b>Não interagir e avisar a TI</span></button>
   </div>`;
 
 export function mostrarOpcoes(partida: Partida) {

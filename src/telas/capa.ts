@@ -20,22 +20,24 @@ const ANZOL = `
     </g>
   </svg>`;
 
-function botoes(jogoSalvo: DadosSalvos["jogo"]) {
-  if (!jogoSalvo) {
+function botoes(dia: number | undefined) {
+  if (dia === undefined) {
     return `<button class="principal" type="submit" value="novo">Começar a segunda-feira</button>`;
   }
   return `
-    <button class="principal" type="submit" value="continuar">Continuar de ${DIAS[jogoSalvo.dia].toLowerCase()}</button>
+    <button class="principal" type="submit" value="continuar">Continuar de ${DIAS[dia].toLowerCase()}</button>
     <button class="simples" type="submit" value="novo">Começar de novo</button>`;
 }
 
-export function mostrarCapa({ nome = "", jogo, recordePct }: DadosSalvos) {
+/* "diaEmAndamento" vem de quem saiu no meio da partida, sem recarregar a página. */
+export function mostrarCapa({ nome = "", jogo, recordePct }: DadosSalvos, diaEmAndamento?: number) {
   const rodape = recordePct
     ? `Seu recorde é de ${recordePct}% dos pontos.`
     : "Leva cerca de 10 minutos. Nada do que você faz aqui sai do seu navegador.";
 
-  trocarTela(`<div class="capa">
-      <div class="capa-ar"><h1>Não morda<br>a isca</h1></div>
+  trocarTela(
+    `<div class="capa">
+      <div class="capa-ar"><h1 tabindex="-1">Não morda<br>a isca</h1></div>
       <div class="capa-agua"><div>
         <p>Você trabalha no financeiro da ${EMPRESA}. Em uma semana chegam ${TOTAL_MENSAGENS} mensagens: algumas são
           trabalho, outras são golpe. Examine cada uma e decida o que fazer. As mensagens mudam a cada partida.</p>
@@ -44,14 +46,16 @@ export function mostrarCapa({ nome = "", jogo, recordePct }: DadosSalvos) {
           <input id="nome" name="nome" type="text" maxlength="40" autocomplete="name"
             value="${escapar(nome)}" aria-describedby="erro-nome">
           <p id="erro-nome" class="erro" role="alert"></p>
-          <div class="acoes">${botoes(jogo)}</div>
+          <div class="acoes">${botoes(diaEmAndamento ?? jogo?.dia)}</div>
         </form>
         <p class="recorde">${rodape}</p>
         <p class="ficticio">Todos os nomes, empresas, endereços e e-mails das mensagens são fictícios. Qualquer
           semelhança com pessoas ou organizações reais é coincidência.</p>
       </div></div>
       ${ANZOL}
-    </div>`);
+    </div>`,
+    { foco: diaEmAndamento === undefined ? undefined : "h1" },
+  );
 }
 
 export function mostrarErroDoNome() {

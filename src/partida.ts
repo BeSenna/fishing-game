@@ -41,7 +41,7 @@ interface DadosDaPartida extends Partial<JogoSalvo> {
 }
 
 export class Partida {
-  readonly nome: string;
+  nome: string;
   readonly vistos: string[];
   readonly rodada: Semana;
   semana: Mensagem[][] = [];

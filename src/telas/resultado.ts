@@ -122,6 +122,7 @@ export function mostrarResultado(partida: Partida, resultado: Resultado) {
   atualizarLupa(partida);
   revelarPistas(resultado);
 
+  buscar(".decisao").remove();
   buscar(".painel").innerHTML = `
     <div class="resultado ${resultado.mordeu ? "mordeu" : ""}" tabindex="-1">
       <h2>${titulo}</h2>

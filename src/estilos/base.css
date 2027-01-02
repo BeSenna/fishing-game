@@ -24,7 +24,7 @@
   --fundo: #0b3c49;
   --meio: #1b6272;
   --papel: #fff;
-  --boia: #d42a23;
+  --anzol: #d42a23;
   --colete: #ffc629;
   --alga: #12694f;
   --linha: #9cc6cc;
@@ -64,7 +64,7 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 3px solid var(--boia);
+  outline: 3px solid var(--anzol);
   outline-offset: 3px;
   border-radius: 3px;
 }

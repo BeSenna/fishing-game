@@ -98,7 +98,7 @@ th:last-child {
 .perfil .medidor span {
   display: block;
   height: 100%;
-  background: var(--boia);
+  background: var(--anzol);
 }
 .perfil .legenda {
   font-size: 1rem;

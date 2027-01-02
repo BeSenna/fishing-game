@@ -13,6 +13,13 @@
 }
 .marca {
   font: 800 1.15rem/1 var(--titulo);
+  background: none;
+  border: 0;
+  padding: 0.5rem 0;
+}
+.marca:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .dias {
   display: flex;
@@ -40,33 +47,98 @@
   align-items: center;
   font-variant-numeric: tabular-nums;
 }
-.boias {
+.chances {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.5rem;
   align-items: center;
 }
-.boias svg {
-  width: 24px;
-  height: 24px;
+.chances svg {
+  width: 33px;
+  height: 22px;
+  overflow: visible;
+  fill: var(--colete);
+  stroke: var(--colete);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
 }
-.boias .perdida {
-  opacity: 0.3;
-  filter: grayscale(1);
+.chances circle {
+  fill: var(--fundo);
+  stroke: none;
+}
+.chances .fisgado {
+  fill: none;
+  stroke: var(--linha);
+  opacity: 0.7;
+}
+.chances .fisgado circle {
+  fill: var(--linha);
 }
 
-/* Mesa */
+/* Programa de e-mail: caixa de entrada, mensagem aberta e painel de ajuda */
 .mesa {
-  max-width: 84rem;
-  margin: 0 auto;
-  padding: clamp(1rem, 2.5vw, 2rem);
   display: grid;
-  grid-template-columns: 13rem minmax(0, 1fr) 22rem;
-  gap: clamp(1.25rem, 2.4vw, 2.25rem);
-  align-items: start;
+  grid-template-columns: 20rem minmax(0, 1fr) 22rem;
+  grid-template-rows: auto 1fr;
+  min-height: calc(100dvh - 3.6rem);
+  background: var(--raso);
+}
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  font: 700 1.1rem/1 var(--titulo);
+  color: #fff;
+  background: var(--meio);
+}
+.avatar.cor-1 {
+  background: #6a4a86;
+}
+.avatar.cor-2 {
+  background: #9a4a1c;
+}
+.avatar.cor-3 {
+  background: #2c5aa0;
+}
+.avatar.cor-4 {
+  background: #4f6420;
+}
+.placar .avatar {
+  width: 2rem;
+  height: 2rem;
+  font-size: 1rem;
+  color: var(--fundo);
+  background: var(--agua);
+}
+
+/* Caixa de entrada */
+.fila {
+  grid-row: 1 / 3;
+  background: var(--papel);
+  border-right: 1px solid var(--linha);
+  padding-top: 1.1rem;
+  /* rola sozinha quando a semana enche */
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: calc(100dvh - 3.6rem);
+  overflow-y: auto;
 }
 .fila h2 {
-  font-size: 1.2rem;
-  margin-bottom: 0.6rem;
+  font-size: 1.35rem;
+  padding: 0 1.1rem;
+}
+.fila .chegando {
+  color: #33616c;
+  padding: 0.2rem 1.1rem 0.9rem;
+}
+.fila h3 {
+  font: 400 0.95rem/1.4 var(--texto);
+  color: #33616c;
+  padding: 0.35rem 1.1rem;
+  border-top: 1px solid var(--linha);
 }
 .fila ol {
   list-style: none;
@@ -74,31 +146,66 @@
   padding: 0;
 }
 .fila li {
-  padding: 0.65rem 0;
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.7rem 1.1rem;
   border-top: 1px solid var(--linha);
   line-height: 1.35;
 }
-.fila li b {
-  display: block;
+.fila li > div {
+  flex: 1;
+  min-width: 0;
 }
-.fila .espera {
+.fila .aberta {
+  background: var(--agua);
+}
+.item-topo,
+.item-assunto {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.item-topo > span,
+.item-assunto em {
+  flex: none;
+}
+.item-topo b,
+.item-assunto span,
+.item-previa {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fila .nova .item-assunto {
+  font-weight: 700;
+}
+.fila li:not(.nova) .item-topo b {
+  font-weight: 400;
+}
+.item-previa {
+  font-size: 0.95rem;
   color: #33616c;
 }
-.fila .bom b::after,
-.fila .ruim b::after {
-  content: " certo";
-  font-weight: 400;
+.item-assunto em {
+  font-style: normal;
+  font-weight: 700;
+}
+.bom .item-assunto em {
   color: var(--alga);
 }
-.fila .ruim b::after {
-  content: " errado";
+.ruim .item-assunto em {
   color: #a81d17;
 }
-.fila .meio b::after {
-  content: " seguro";
-  font-weight: 400;
-}
 
+/* Mensagem aberta */
+.leitura {
+  padding: clamp(1rem, 2.2vw, 1.75rem) clamp(1rem, 2.2vw, 1.75rem) 0;
+}
+.pasta {
+  display: none;
+  color: #33616c;
+  margin-bottom: 0.6rem;
+}
 .situacao {
   margin-bottom: 0.9rem;
   max-width: 44rem;
@@ -107,33 +214,52 @@
   overflow-wrap: anywhere;
   position: relative;
   background: var(--papel);
-  border-radius: 4px;
-  padding: clamp(1.15rem, 3vw, 2.25rem);
-  min-height: 20rem;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: clamp(1.1rem, 2.4vw, 1.75rem);
+  min-height: 19rem;
   isolation: isolate;
 }
 .msg-cabeca {
-  border-bottom: 2px solid var(--agua);
-  padding-bottom: 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
   position: relative;
   z-index: 1;
 }
-.msg-cabeca .canal {
-  color: #33616c;
-  margin-bottom: 0.35rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-}
 .msg-cabeca h2 {
-  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
-  margin-bottom: 0.6rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.7rem);
+  margin-bottom: 1.1rem;
+}
+.canal {
+  display: inline-block;
+  vertical-align: middle;
+  font: 400 0.95rem/1.3 var(--texto);
+  background: var(--agua);
+  border-radius: 4px;
+  padding: 0.15rem 0.5rem;
+  margin-left: 0.4rem;
+}
+.remetente {
+  display: flex;
+  gap: 0.8rem;
+  line-height: 1.4;
+}
+.remetente > div {
+  flex: 1;
+  min-width: 0;
+}
+.destino,
+.remetente .hora {
+  color: #33616c;
+}
+.remetente .hora {
+  float: right;
+  margin-left: 0.8rem;
 }
 .msg-corpo {
   position: relative;
   z-index: 1;
-  max-width: 38rem;
+  max-width: 40rem;
+  padding-left: 3.2rem; /* alinha com o nome, depois do avatar */
 }
 .msg-corpo p + p {
   margin-top: 0.95rem;
@@ -148,11 +274,11 @@
 .balao .msg-corpo p + p {
   margin-top: 0.6rem;
 }
-.cartaz {
-  text-align: center;
-}
 .cartaz .msg-corpo {
   margin: auto;
+  padding: 1.5rem;
+  border: 2px solid var(--linha);
+  text-align: center;
 }
 .cartaz .msg-corpo p:first-child {
   font: 800 clamp(1.7rem, 4vw, 2.5rem)/1.05 var(--titulo);
@@ -180,11 +306,22 @@
   text-decoration-thickness: 1px;
 }
 .trecho.anexo {
-  display: inline-block;
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
   border: 1.5px solid var(--linha);
-  padding: 0.45rem 0.8rem;
-  border-radius: 4px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
   text-decoration: none;
+}
+.trecho.anexo svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: var(--meio);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
 }
 .trecho.imagem {
   display: inline-block;
@@ -221,7 +358,7 @@
 }
 .linhas path {
   fill: none;
-  stroke: var(--boia);
+  stroke: var(--anzol);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: var(--c);
@@ -247,8 +384,11 @@
 }
 
 .painel {
-  position: sticky;
-  top: 1rem;
+  grid-column: 3;
+  grid-row: 1 / 3;
+  background: var(--papel);
+  border-left: 1px solid var(--linha);
+  padding: 1.1rem 1.25rem 2rem;
 }
 .painel h2 {
   font-size: 1.35rem;
@@ -258,7 +398,7 @@
   min-height: 9.2rem;
   padding-bottom: 1.1rem;
   margin-bottom: 1.1rem;
-  border-bottom: 2px solid var(--fundo);
+  border-bottom: 1px solid var(--linha);
 }
 .lupa .valor {
   font-weight: 700;
@@ -281,21 +421,43 @@
   border-color: transparent;
   text-decoration: underline;
 }
+/* As respostas ficam logo abaixo da mensagem, como em um programa de e-mail */
+.decisao {
+  grid-column: 2;
+  padding: 1.1rem clamp(1rem, 2.2vw, 1.75rem) 2rem;
+}
+.decisao h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
 .opcoes {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
   gap: 0.6rem;
 }
 .opcoes button {
-  background: var(--fundo);
-  color: #fff;
-  border: 0;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  background: var(--papel);
+  border: 2px solid var(--fundo);
   border-radius: 8px;
   text-align: left;
-  padding: 0.75rem 1rem;
+  padding: 0.7rem 1rem;
   line-height: 1.35;
 }
 .opcoes button:hover {
-  background: var(--meio);
+  background: var(--agua);
+}
+.opcoes svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .opcoes b {
   display: block;
@@ -364,13 +526,30 @@ details li + li {
   .fila {
     display: none;
   }
+  .pasta {
+    display: block;
+  }
+  .painel {
+    grid-column: 2;
+  }
+  .decisao {
+    grid-column: 1;
+  }
 }
 @media (max-width: 52rem) {
   .mesa {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
   .painel {
-    position: static;
+    grid-column: 1;
+    grid-row: auto;
+    background: none;
+    border: 0;
+    padding: 1.1rem 1rem 0;
+  }
+  .msg-corpo {
+    padding-left: 0;
   }
   .dias {
     order: 3;
@@ -413,7 +592,7 @@ details li + li {
   margin-top: 0.4rem;
 }
 .conversa {
-  background: var(--papel);
+  background: var(--raso);
   border-radius: 4px;
   padding: 0.8rem 1rem;
   margin-bottom: 0.9rem;
