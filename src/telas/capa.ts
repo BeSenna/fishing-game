@@ -1,6 +1,5 @@
 import { DIAS, TOTAL_MENSAGENS } from "../config";
 import { EMPRESA } from "../dados/empresa";
-import { Partida } from "../partida";
 import type { DadosSalvos } from "../tipos";
 import { escapar } from "../util";
 import { buscar, trocarTela } from "./tela";
@@ -22,7 +21,7 @@ const ANZOL = `
   </svg>`;
 
 function botoes(jogoSalvo: DadosSalvos["jogo"]) {
-  if (!Partida.podeContinuar(jogoSalvo)) {
+  if (!jogoSalvo) {
     return `<button class="principal" type="submit" value="novo">Começar a segunda-feira</button>`;
   }
   return `

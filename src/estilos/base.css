@@ -45,6 +45,7 @@ body {
   font: 400 1.0625rem/1.55 var(--texto);
   min-height: 100vh;
   min-height: 100dvh;
+  overflow-wrap: break-word; /* um nome muito longo não alarga a página */
 }
 h1,
 h2,

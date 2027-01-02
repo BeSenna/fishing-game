@@ -5,6 +5,7 @@ import { idsDasPistas } from "../src/mensagens";
 import { avaliar, Partida } from "../src/partida";
 import { calcularPerfil, pontoFraco } from "../src/perfil";
 import type { Nota, Resposta } from "../src/tipos";
+import { ehJogoSalvo } from "../src/validacao";
 import { semanaFixa } from "./semana-fixa";
 
 const partidaFixa = () => new Partida({ nome: "Marina", vistos: [], rodada: semanaFixa() });
@@ -97,19 +98,10 @@ test("uma partida salva continua do começo do dia, com as mesmas mensagens", ()
   while (partida.avancar() !== "dia");
 
   const salva = JSON.parse(JSON.stringify(partida.resumoParaSalvar));
-  assert.ok(Partida.podeContinuar(salva));
+  assert.ok(ehJogoSalvo(salva));
   const continuada = new Partida({ ...salva, nome: "Marina", vistos: [] });
   assert.deepEqual(continuada.semana, partida.semana);
   assert.strictEqual(continuada.pontos, partida.pontos);
-});
-
-test("partidas salvas em formato antigo são recusadas", () => {
-  assert.strictEqual(Partida.podeContinuar(undefined), false);
-  assert.strictEqual(Partida.podeContinuar({ dia: 2, pontos: 5 }), false);
-  assert.strictEqual(
-    Partida.podeContinuar({ dia: 2, rodada: [[{ id: 42 as unknown as string, hora: "9h00" }]] }),
-    false,
-  );
 });
 
 test("confirmar pelo contato da mensagem é cair no golpe", () => {
@@ -186,7 +178,7 @@ test("uma partida salva mantém as consequências", () => {
   const partida = partidaFixa();
   jogarDia(partida, [0]);
   const salva = JSON.parse(JSON.stringify(partida.resumoParaSalvar));
-  assert.ok(Partida.podeContinuar(salva));
+  assert.ok(ehJogoSalvo(salva));
   assert.deepEqual(new Partida({ ...salva, nome: "Marina", vistos: [] }).semana, partida.semana);
 });
 

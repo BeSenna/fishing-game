@@ -184,3 +184,17 @@ test("apaga a cópia antiga do jogo guardada no navegador", async ({ page }) => 
   expect(await copias()).toBe(1);
   await expect.poll(copias).toBe(0);
 });
+
+test("um clique duplo em confirmar não escolhe o contato", async ({ page }) => {
+  await continuarNaTerca(page);
+  await page.locator('[data-acao="confirmar"]').dblclick();
+  await expect(page.getByRole("heading", { name: "Com quem você confirma?" })).toBeVisible();
+});
+
+test("abre mesmo com os dados salvos corrompidos", async ({ page }) => {
+  await page.goto("./");
+  const salvos = JSON.stringify({ nome: 5, vistos: "abc", jogo: { dia: 2, rodada: "x" } });
+  await page.evaluate(([chave, dados]) => localStorage.setItem(chave, dados), [CHAVE, salvos] as const);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Começar a segunda-feira" })).toBeVisible();
+});

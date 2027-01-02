@@ -6,7 +6,6 @@ import "./estilos/jogo.css";
 import "./estilos/folha.css";
 import { gravar, ler } from "./armazenamento";
 import { evitarCopiaAntiga } from "./copia-antiga";
-import { idValido } from "./mensagens";
 import { Partida } from "./partida";
 import { calcularPerfil, pontoFraco } from "./perfil";
 import { mostrarCapa, mostrarErroDoNome } from "./telas/capa";
@@ -22,7 +21,7 @@ import { escapar } from "./util";
 
 let partida: Partida | null = null;
 
-const mensagensVistas = () => (ler().vistos ?? []).filter(idValido);
+const mensagensVistas = () => ler().vistos ?? [];
 
 function abrirDia(atual: Partida) {
   partida = atual;
@@ -34,7 +33,7 @@ const comecar = (nome: string) => abrirDia(new Partida({ nome, vistos: mensagens
 
 function continuar(nome: string) {
   const { jogo } = ler();
-  if (!Partida.podeContinuar(jogo)) return comecar(nome);
+  if (!jogo) return comecar(nome);
   abrirDia(new Partida({ ...jogo, nome, vistos: mensagensVistas() }));
 }
 
@@ -87,8 +86,10 @@ const ACOES: Record<string, (atual: Partida, botao: HTMLElement) => void | Promi
   },
 };
 
-tela.addEventListener("click", ({ target }) => {
-  if (!partida || !(target instanceof Element)) return;
+/* "detail" conta os cliques seguidos. O segundo de um clique duplo é ignorado: a tela já mudou,
+   e ele cairia em um botão que o jogador nem viu. */
+tela.addEventListener("click", ({ target, detail }) => {
+  if (!partida || detail > 1 || !(target instanceof Element)) return;
   const botao = target.closest<HTMLElement>("[data-acao]");
   const decisao = target.closest<HTMLElement>("[data-decisao]");
   const contato = target.closest<HTMLElement>("[data-contato]");

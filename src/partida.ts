@@ -1,7 +1,7 @@
 /* Estado e regras de uma partida. Não conhece a tela nem o armazenamento. */
 
 import { CHANCES_POR_DIA, DIAS, PONTOS } from "./config";
-import { idsDasPistas, idValido, montarMensagem, type Origem } from "./mensagens";
+import { idsDasPistas, montarMensagem, type Origem } from "./mensagens";
 import { agendarConsequencia, sortearDiaNovo, sortearSemana } from "./sorteio";
 import type {
   Avaliacao,
@@ -68,20 +68,6 @@ export class Partida {
     this.historico = historico;
     this.#montarSemana();
     this.#comecarDia();
-  }
-
-  /* Diz se uma partida salva pode ser continuada. Uma versão antiga pode ter outro formato. */
-  static podeContinuar(salva: Partial<JogoSalvo> | null | undefined): salva is JogoSalvo {
-    const dia = salva?.dia ?? 0;
-    const mensagens = salva?.rodada?.flat() ?? [];
-    const historicoValido = salva?.historico?.every(({ achadas }) => typeof achadas === "number") ?? false;
-    return (
-      dia > 0 &&
-      dia < DIAS.length &&
-      historicoValido &&
-      mensagens.length > 0 &&
-      mensagens.every(({ id }) => idValido(id))
-    );
   }
 
   /* O que precisa ser salvo para continuar do começo do dia. */

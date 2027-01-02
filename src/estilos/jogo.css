@@ -104,6 +104,7 @@
   max-width: 44rem;
 }
 .msg {
+  overflow-wrap: anywhere;
   position: relative;
   background: var(--papel);
   border-radius: 4px;

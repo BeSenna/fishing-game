@@ -69,6 +69,7 @@ src/
   main.ts             liga os eventos às regras e às telas
   tipos.ts            formatos de dados do jogo
   config.ts           dias, chances e pontos
+  validacao.ts        confere o que volta do armazenamento do navegador
   copia-antiga.ts     apaga cópias velhas do jogo guardadas por outro site do mesmo endereço
   partida.ts          estado e regras, sem contato com a tela
   perfil.ts           descobre o ponto fraco do jogador

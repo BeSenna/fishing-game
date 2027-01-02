@@ -2,12 +2,13 @@
    O navegador pode bloquear o localStorage; nesse caso, o jogo segue sem salvar. */
 
 import type { DadosSalvos } from "./tipos";
+import { aproveitarDados } from "./validacao";
 
 const CHAVE = "nao-morda-a-isca";
 
 export function ler(): DadosSalvos {
   try {
-    return (JSON.parse(localStorage.getItem(CHAVE) ?? "null") as DadosSalvos | null) ?? {};
+    return aproveitarDados(JSON.parse(localStorage.getItem(CHAVE) ?? "null"));
   } catch {
     return {};
   }

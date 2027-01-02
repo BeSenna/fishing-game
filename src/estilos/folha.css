@@ -107,4 +107,16 @@ th:last-child {
   .perfil li {
     grid-template-columns: minmax(0, 1fr);
   }
+  table {
+    table-layout: fixed; /* a largura vem daqui, e não da palavra mais comprida */
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  th:nth-child(2) {
+    width: 33%;
+  }
+  th:last-child {
+    width: 27%;
+  }
 }
