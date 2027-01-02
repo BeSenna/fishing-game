@@ -57,19 +57,19 @@ export const CONTATOS = [
 export const PARECIDOS = [
   // imitações do domínio da empresa
   {
-    d: "tarurnbapapeis.com.br",
-    ex: "É “tarurnba”, com R e N no lugar do M. Lidas depressa, as letras “rn” parecem um “m”.",
+    d: "rniguelescote.com.br",
+    ex: "É “rniguel”, com R e N no lugar do M. Lidas depressa, as letras “rn” parecem um “m”.",
   },
-  { d: "tarumbapapels.com.br", ex: "Está escrito “papels”, com L, e não “papeis”. Uma letra muda o dono do endereço." },
-  { d: "tarunbapapeis.com.br", ex: "É “tarunba”, com N no lugar do M." },
-  { d: "tarumbapapeis.co", ex: "O endereço termina em “.co”, e não em “.com.br”. É outro domínio." },
-  { d: "tarumbapapeiss.com.br", ex: "Há um S a mais no fim de “papeis”." },
+  { d: "miguelescole.com.br", ex: "Está escrito “escole”, com L, e não “escote”. Uma letra muda o dono do endereço." },
+  { d: "niguelescote.com.br", ex: "É “niguel”, com N no lugar do M." },
+  { d: "miguelescote.co", ex: "O endereço termina em “.co”, e não em “.com.br”. É outro domínio." },
+  { d: "miguelescotte.com.br", ex: "Há um T a mais em “escote”." },
 ];
 export const DISFARCES = [
   // domínios que só usam o nome da empresa como enfeite
-  { d: "tarumba-webmail.com" },
-  { d: "suporte-tarumba.net" },
-  { d: "tarumbapapeis.com.br.acesso-conta.net" },
-  { d: "portal-tarumba.info" },
-  { d: "tarumba.contas-ativas.com" },
+  { d: "miguelescote-webmail.com" },
+  { d: "suporte-miguelescote.net" },
+  { d: "miguelescote.com.br.acesso-conta.net" },
+  { d: "portal-miguelescote.info" },
+  { d: "miguelescote.contas-ativas.com" },
 ];

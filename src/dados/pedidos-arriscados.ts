@@ -63,7 +63,7 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
     quem: "{c.nome}, {c.cargo}",
     assunto: "{as}",
     situacao: "{s} Você tem o celular de {c.nome} na agenda.",
-    de: "{c.nome} [[de|<{c.mail}@tarumbapapeis.com.br>]]",
+    de: "{c.nome} [[de|<{c.mail}@miguelescote.com.br>]]",
     corpo: [
       "{nome},",
       "{m} [[valor|Preciso que você pague o boleto de R$ {x}]] ainda hoje.",
@@ -120,7 +120,7 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
     quem: "{c.nome}, {c.cargo}",
     assunto: "{t.as}",
     situacao: "Você nunca recebeu um pedido desse tipo.",
-    de: "{c.nome} [[de|<{c.mail}@tarumbapapeis.com.br>]]",
+    de: "{c.nome} [[de|<{c.mail}@miguelescote.com.br>]]",
     corpo: ["Oi, {nome}.", "{m}", "[[dados|Me envie {t.q}.]]", "[[como|{h}]]", "{c.pri}"],
     trechos: {
       de: { tipo: "texto", revela: "É o endereço verdadeiro de {c.nome}" },
@@ -167,7 +167,7 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
     estilo: "balao",
     quem: "{c.nome}, {c.setor}",
     assunto: "Conversa no chat da empresa",
-    de: "[[de|{c.nome}, chat interno da Tarumba]]",
+    de: "[[de|{c.nome}, chat interno da Miguel Escote]]",
     corpo: ["[[tom|{o}]]", "{m}", "[[pix|Consegue me mandar R$ {x} por Pix?]] Devolvo {q}.", "[[chave|{k}]]"],
     trechos: {
       de: { tipo: "texto", revela: "É a conta verdadeira, mas alguém pode ter entrado nela" },
@@ -264,7 +264,7 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
     quem: "{c.nome}, {c.setor}",
     assunto: "{as}",
     situacao: "Você ajuda a conferir a folha de pagamento.",
-    de: "{c.nome} [[de|<{c.mail}@tarumbapapeis.com.br>]]",
+    de: "{c.nome} [[de|<{c.mail}@miguelescote.com.br>]]",
     corpo: [
       "Oi, {nome}.",
       "{m}",
@@ -311,7 +311,7 @@ export const PEDIDOS_ARRISCADOS: PedidoArriscado[] = [
     quem: "{c.nome}, {c.setor}",
     assunto: "{as}",
     situacao: "Você administra os usuários do sistema de pagamentos.",
-    de: "{c.nome} [[de|<{c.mail}@tarumbapapeis.com.br>]]",
+    de: "{c.nome} [[de|<{c.mail}@miguelescote.com.br>]]",
     corpo: [
       "Oi, {nome}.",
       "{m.tx}",

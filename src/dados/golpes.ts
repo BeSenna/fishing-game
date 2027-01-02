@@ -18,7 +18,7 @@ export const GOLPES: Golpe[] = [
         tipo: "texto",
         revela: "O domínio é {d.d}",
         pista:
-          "O final do domínio não é tarumbapapeis.com.br. Ter o nome da empresa no meio não torna o e-mail interno.",
+          "O final do domínio não é miguelescote.com.br. Ter o nome da empresa no meio não torna o e-mail interno.",
       },
       oi: {
         tipo: "texto",
@@ -316,7 +316,7 @@ export const GOLPES: Golpe[] = [
     quem: "Aplicativo de acesso",
     assunto: "Aprovar entrada na sua conta?",
     situacao: "{s}",
-    de: "[[de|Aplicativo de acesso da Tarumba]]",
+    de: "[[de|Aplicativo de acesso da Miguel Escote]]",
     corpo: ["[[qtd|Este é o {q}º pedido em {m} minutos.]]", "Local: [[local|{l}]]", "Aparelho: {ap}"],
     trechos: {
       de: { tipo: "texto", revela: "O aplicativo é verdadeiro. A pergunta é quem fez o pedido" },
@@ -400,7 +400,7 @@ export const GOLPES: Golpe[] = [
       k: [
         "Você é do financeiro, trabalha com a Regina, certo?",
         "Você entrou no sistema de pagamentos hoje cedo, não foi?",
-        "Seu e-mail é o da Tarumba Papéis, correto?",
+        "Seu e-mail é o da Companhia de Papel Miguel Escote, correto?",
       ],
       c: [
         "Leia para mim que eu bloqueio o invasor.",
@@ -445,7 +445,7 @@ export const GOLPES: Golpe[] = [
     variacoes: {
       l: [{ q: "no elevador" }, { q: "na copa" }, { q: "no estacionamento" }, { q: "ao lado da impressora" }],
       w: ["Só para os 30 primeiros.", "Válido somente hoje.", "Não deixe para depois."],
-      d: ["pesquisa-premiada.click", "tarumba-beneficios.shop", "cadastro-rapido.info"],
+      d: ["pesquisa-premiada.click", "miguelescote-beneficios.shop", "cadastro-rapido.info"],
       t: [
         {
           ti: "Responda e ganhe um vale de R$ 200!",
@@ -543,15 +543,15 @@ export const GOLPES: Golpe[] = [
     id: "banco-falso",
     nivel: 1,
     canal: "E-mail",
-    quem: "Banco Jurubá",
+    quem: "Banco Malone",
     assunto: "{t.as}",
-    de: "Banco Jurubá [[de|<seguranca@{d}>]]",
+    de: "Banco Malone [[de|<seguranca@{d}>]]",
     corpo: ["[[oi|Caro cliente,]]", "{t.tx}", "[[prazo|{p}]]", "[[link|{t.bt}]]"],
     trechos: {
       de: {
         tipo: "texto",
         revela: "O domínio é {d}",
-        pista: "O banco usa bancojuruba.com.br. Este endereço é de outra pessoa.",
+        pista: "O banco usa bancomalone.com.br. Este endereço é de outra pessoa.",
       },
       oi: {
         tipo: "texto",
@@ -575,7 +575,7 @@ export const GOLPES: Golpe[] = [
     caiu: "A página copiou sua senha e seu código. A conta da empresa foi esvaziada em duas transferências.",
     licao: "Assunto de banco se resolve no aplicativo ou digitando o endereço do banco. Nunca pelo link da mensagem.",
     variacoes: {
-      d: ["bancojuruba-seguro.com", "juruba-token.net", "bancojuruba.com.br.atualiza.info", "bancojurubaa.com.br"],
+      d: ["bancomalone-seguro.com", "malone-token.net", "bancomalone.com.br.atualiza.info", "bancomallone.com.br"],
       p: [
         "A conta será bloqueada em 24 horas.",
         "Pagamentos serão suspensos ainda hoje.",
@@ -613,7 +613,7 @@ export const GOLPES: Golpe[] = [
       de: {
         tipo: "texto",
         revela: "O domínio é {d.d}",
-        pista: "O RH escreve de @tarumbapapeis.com.br. Aqui o nome da empresa é só enfeite.",
+        pista: "O RH escreve de @miguelescote.com.br. Aqui o nome da empresa é só enfeite.",
       },
       isca: {
         tipo: "texto",
@@ -910,7 +910,7 @@ export const GOLPES: Golpe[] = [
       de: {
         tipo: "texto",
         revela: "Endereço pessoal de um serviço gratuito",
-        pista: "{c.A} {c.pri} usa @tarumbapapeis.com.br. Qualquer pessoa cria um e-mail gratuito com esse nome.",
+        pista: "{c.A} {c.pri} usa @miguelescote.com.br. Qualquer pessoa cria um e-mail gratuito com esse nome.",
       },
       vale: {
         tipo: "texto",
@@ -1161,12 +1161,12 @@ export const GOLPES: Golpe[] = [
     nivel: 2,
     canal: "SMS",
     estilo: "balao",
-    quem: "“Banco Jurubá”",
+    quem: "“Banco Malone”",
     assunto: "Mensagem de texto",
     situacao: "Você não fez nenhuma compra hoje.",
     de: "[[de|Número curto, sem identificação]]",
     corpo: [
-      "Banco Jurubá: [[compra|compra de R$ {x} aprovada em {l}]].",
+      "Banco Malone: [[compra|compra de R$ {x} aprovada em {l}]].",
       "Não reconhece? [[fone|Ligue agora para {t}]] e [[dados|{p}]].",
     ],
     trechos: {
@@ -1317,10 +1317,10 @@ export const GOLPES: Golpe[] = [
     nivel: 3,
     canal: "Ligação",
     estilo: "balao",
-    quem: "“{p}, do Banco Jurubá”",
+    quem: "“{p}, do Banco Malone”",
     assunto: "Ligação de número externo",
     de: "[[de|O número na tela é igual ao do banco]]",
-    corpo: ["{nome}? Aqui é {p}, gerente da conta da Tarumba.", "[[susto|{s}]]", "[[app|{a}]]", "[[fica|{f}]]"],
+    corpo: ["{nome}? Aqui é {p}, gerente da conta da Miguel Escote.", "[[susto|{s}]]", "[[app|{a}]]", "[[fica|{f}]]"],
     trechos: {
       de: {
         tipo: "texto",
